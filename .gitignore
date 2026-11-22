@@ -1,0 +1,51 @@
+# Python Virtual Environments
+.venv/
+venv/
+env/
+*/.venv/
+*/*/.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*/__pycache__/
+*/*/__pycache__/
+
+# Testing and coverage
+.pytest_cache/
+*/.pytest_cache/
+*/*/.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*/.env
+*/.env.*
+!*/.env.example
+*/*/.env
+*/*/.env.*
+!*/*/.env.example
+
+# Logs and outputs
+logs/
+*/logs/
+*/*logs/
+*.log
+
+# Distribution / packaging
+*.egg-info/
+*/.egg-info/
+*/*/.egg-info/
+build/
+dist/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Django Text Analyzer</title></head>
+<body>
+  <h1>Django Text Analyzer POC</h1>
+  <form method="post" action="/analyze/">
+    {% csrf_token %}
+    <label for="text">Text to analyze</label><br>
+    <textarea id="text" name="text" rows="8" cols="60"></textarea><br>
+    <button type="submit">Analyze</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from .providers import ExtractiveBaseline, GenerationResult, TextGenerator
+from .retrieval import build_retriever, load_documents
+from .text_utils import tokens
+
+
+class DocumentationChatbot:
+    def __init__(self, docs_dir: Path, generator: TextGenerator | None = None,
+                 top_k: int = 3, min_relevance: float = 0.035, embedding_mode: str = "tfidf"):
+        self.docs_dir = docs_dir
+        self.generator = generator or ExtractiveBaseline()
+        self.top_k = top_k
+        self.min_relevance = min_relevance
+        self.chunks = load_documents(docs_dir)
+        self.embedding_mode = embedding_mode
+        self.retriever = build_retriever(self.chunks, embedding_mode)
+
+    def ask(self, question: str) -> dict:
+        matches = self.retriever.search(question, self.top_k)
+        query_terms = set(tokens(question))
+        min_matches = min(2, len(query_terms)) if query_terms else 1
+        useful = [
+            (chunk, score) for chunk, score in matches
+            if score >= self.min_relevance and len(query_terms & set(tokens(chunk.text))) >= min_matches
+        ]
+        if not useful:
+            return {
+                "answer": "I don't know based on the available documentation.",
+                "sources": [], "contexts": [], "relevance": 0.0,
+                "provider": self.generator.name, "latency_seconds": 0.0,
+                "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0,
+                "failed": False, "error": "",
+            }
+        context_parts = [f"[Source: {chunk.source}]\n{chunk.text}" for chunk, _ in useful]
+        context = "\n\n---\n\n".join(context_parts)
+        result: GenerationResult = self.generator.generate(question, context)
+        if result.failed or not result.answer.strip():
+            answer = "I couldn't generate an answer because the selected model is unavailable. Retrieved sources are listed below."
+        else:
+            answer = result.answer.strip()
+        sources = list(dict.fromkeys(chunk.source for chunk, _ in useful))
+        citation_line = "\n\nSources: " + ", ".join(f"[{source}]" for source in sources)
+        if not answer.lower().startswith("i don't know"):
+            answer += citation_line
+        return {
+            "answer": answer,
+            "sources": sources,
+            "contexts": [chunk.text for chunk, _ in useful],
+            "relevance": round(max(score for _, score in useful), 4),
+            "provider": result.provider,
+            "latency_seconds": round(result.latency_seconds, 4),
+            "failed": result.failed,
+            "error": result.error,
+            "prompt_tokens": result.prompt_tokens,
+            "completion_tokens": result.completion_tokens,
+            "cost_usd": result.cost_usd,
+        }

@@ -1,0 +1,2 @@
+# Install after requirements.txt when you want transformer sentence embeddings.
+sentence-transformers==6.3.0

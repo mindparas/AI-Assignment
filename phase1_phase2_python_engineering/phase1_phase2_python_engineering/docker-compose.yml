@@ -1,0 +1,24 @@
+services:
+  fastapi-poc:
+    build:
+      context: .
+      dockerfile: deploy/fastapi/Dockerfile
+    image: phase1-phase2-fastapi:local
+    container_name: phase1-phase2-fastapi
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_LOG_LEVEL: INFO
+      APP_MAX_FILE_SIZE_MB: "25"
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

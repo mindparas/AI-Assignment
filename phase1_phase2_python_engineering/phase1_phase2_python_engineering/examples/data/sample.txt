@@ -1,0 +1,4 @@
+  Python engineering starter project
+
+CSV, JSON, and TXT are supported by built-in readers.
+A plugin can add Markdown or another format without editing the engine.

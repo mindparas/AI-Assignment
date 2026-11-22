@@ -1,0 +1,30 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from phase56.database import initialize_database, run_readonly_query
+from phase56.database_chat import ask_database, rule_based_sql
+
+
+def test_seeded_database_and_read_only_query(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    columns, rows = run_readonly_query(path, "SELECT name, city FROM customers ORDER BY id LIMIT 3")
+    assert columns == ["name", "city"]
+    assert len(rows) == 3
+
+
+def test_rule_based_database_chat(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    result = ask_database("Show all customers in Ahmedabad", path)
+    assert result["ok"] is True
+    assert len(result["rows"]) == 3
+    assert "LIMIT 100" in result["sql"]
+
+
+def test_unknown_question_does_not_guess_sql(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    result = ask_database("What is the weather today?", path)
+    assert result["ok"] is False
+    assert result["sql"] == ""

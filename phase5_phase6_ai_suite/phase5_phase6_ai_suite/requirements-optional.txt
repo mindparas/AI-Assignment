@@ -1,0 +1,6 @@
+# Optional LLM-as-a-judge evaluation and dense embeddings
+ragas==0.4.4
+deepeval==4.3.4
+openai==3.52.0
+sentence-transformers==6.3.0
+pypdf==7.1.0

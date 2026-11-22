@@ -1,0 +1,4 @@
+[
+  {"name": "Alice", "skills": ["Python", "FastAPI"], "active": true},
+  {"name": "Bob", "skills": ["SQL", "Django"], "active": false}
+]

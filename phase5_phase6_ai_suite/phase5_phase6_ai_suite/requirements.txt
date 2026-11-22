@@ -1,0 +1,2 @@
+# Core dashboard and application runtime (Python 3.11+)
+streamlit==1.67.0
