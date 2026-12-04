@@ -1,0 +1,222 @@
+[
+  {
+    "product_id": "SKU-1001",
+    "title": "AeroQuiet ANC Wireless Headphones",
+    "description": "Over-ear Bluetooth headphones with adaptive active noise cancellation, 40-hour battery life, and plush memory foam earcups built for long-haul flights.",
+    "category": "Electronics",
+    "brand": "SoundWave",
+    "price": 249.99,
+    "in_stock": true,
+    "tags": ["wireless", "anc", "travel", "bluetooth", "audio"],
+    "attributes": {"battery_hours": 40, "weight_g": 255, "connector": "USB-C"}
+  },
+  {
+    "product_id": "SKU-1002",
+    "title": "PulsePods Pro True Wireless Earbuds",
+    "description": "Compact in-ear Bluetooth earbuds with hybrid noise cancelling, transparency mode, and IPX5 sweat resistance for commuting and workouts.",
+    "category": "Electronics",
+    "brand": "SoundWave",
+    "price": 149.00,
+    "in_stock": true,
+    "tags": ["earbuds", "anc", "wireless", "commute"],
+    "attributes": {"battery_hours": 28, "water_resistance": "IPX5"}
+  },
+  {
+    "product_id": "SKU-1003",
+    "title": "StudioMonitor Wired Reference Headphones",
+    "description": "Open-back wired studio headphones with 50mm neodymium drivers for accurate audio mixing and mastering.",
+    "category": "Electronics",
+    "brand": "AudioCraft",
+    "price": 179.50,
+    "in_stock": true,
+    "tags": ["wired", "studio", "audio", "mixing"],
+    "attributes": {"impedance_ohm": 250, "connector": "3.5mm"}
+  },
+  {
+    "product_id": "SKU-1004",
+    "title": "VoltCore 65W GaN USB-C Fast Charger",
+    "description": "Ultra-compact 3-port GaN wall adapter delivering 65W Power Delivery for laptops, tablets, and smartphones.",
+    "category": "Electronics",
+    "brand": "VoltCore",
+    "price": 39.99,
+    "in_stock": true,
+    "tags": ["charger", "usb-c", "gan", "fast-charging", "laptop"],
+    "attributes": {"wattage": 65, "ports": 3}
+  },
+  {
+    "product_id": "SKU-1005",
+    "title": "VoltCore 100W 4-Port GaN Charging Station",
+    "description": "Desktop 100W PD USB-C power adapter capable of fast charging two laptops simultaneously with braided cable.",
+    "category": "Electronics",
+    "brand": "VoltCore",
+    "price": 69.99,
+    "in_stock": true,
+    "tags": ["charger", "100w", "usb-c", "desktop", "pd"],
+    "attributes": {"wattage": 100, "ports": 4}
+  },
+  {
+    "product_id": "SKU-1006",
+    "title": "LuminaGlow Smart WiFi LED Bulb 4-Pack",
+    "description": "Dimmable RGBWW smart bulbs compatible with Alexa and Google Home, scheduling, and voice automation without a hub.",
+    "category": "Electronics",
+    "brand": "Lumina",
+    "price": 34.99,
+    "in_stock": true,
+    "tags": ["smart-home", "wifi", "led", "alexa", "dimmable"],
+    "attributes": {"lumens": 800, "pack_size": 4}
+  },
+  {
+    "product_id": "SKU-2001",
+    "title": "ErgoFlex Mesh Office Chair with Lumbar Support",
+    "description": "Breathable mesh ergonomic task chair featuring dynamic lower back lumbar support, 4D armrests, and seat depth adjustment for all-day posture comfort.",
+    "category": "Office",
+    "brand": "PosturePro",
+    "price": 389.00,
+    "in_stock": true,
+    "tags": ["ergonomic", "chair", "lumbar", "office", "posture"],
+    "attributes": {"max_weight_lbs": 300, "recline_deg": 135}
+  },
+  {
+    "product_id": "SKU-2002",
+    "title": "ApexRise Dual-Motor Standing Desk Frame",
+    "description": "Electric height-adjustable sit-stand desk with whisper-quiet dual motors, 4 memory presets, and anti-collision sensor.",
+    "category": "Office",
+    "brand": "PosturePro",
+    "price": 449.00,
+    "in_stock": true,
+    "tags": ["standing-desk", "ergonomic", "electric", "office"],
+    "attributes": {"height_range_in": "24-50", "load_lbs": 275}
+  },
+  {
+    "product_id": "SKU-2003",
+    "title": "Aluminum Laptop Riser Stand",
+    "description": "Foldable anodized aluminum laptop stand elevating screens to eye level to reduce neck strain and improve airflow.",
+    "category": "Office",
+    "brand": "DeskMate",
+    "price": 29.99,
+    "in_stock": true,
+    "tags": ["laptop", "stand", "ergonomic", "posture", "portable"],
+    "attributes": {"material": "Aluminum", "max_screen_in": 17}
+  },
+  {
+    "product_id": "SKU-2004",
+    "title": "KeyChronos Split Ergonomic Mechanical Keyboard",
+    "description": "Tented split wireless mechanical keyboard with cushioned palm rest designed to minimize wrist pronation.",
+    "category": "Office",
+    "brand": "KeyChronos",
+    "price": 159.00,
+    "in_stock": false,
+    "tags": ["keyboard", "ergonomic", "mechanical", "wireless"],
+    "attributes": {"switches": "Tactile Brown", "connectivity": "Bluetooth/USB-C"}
+  },
+  {
+    "product_id": "SKU-3001",
+    "title": "BaristaPrecision Burr Coffee Grinder",
+    "description": "Conical stainless steel burr grinder with 40 grind settings from fine espresso to coarse French press.",
+    "category": "Home & Kitchen",
+    "brand": "BrewCraft",
+    "price": 119.00,
+    "in_stock": true,
+    "tags": ["coffee", "grinder", "espresso", "burr"],
+    "attributes": {"settings": 40, "hopper_g": 250}
+  },
+  {
+    "product_id": "SKU-3002",
+    "title": "PourMaster Gooseneck Electric Kettle",
+    "description": "Variable temperature stainless steel gooseneck kettle with precision spout for pour-over coffee and loose-leaf tea.",
+    "category": "Home & Kitchen",
+    "brand": "BrewCraft",
+    "price": 74.95,
+    "in_stock": true,
+    "tags": ["kettle", "pour-over", "coffee", "tea"],
+    "attributes": {"capacity_l": 0.9, "wattage": 1200}
+  },
+  {
+    "product_id": "SKU-3003",
+    "title": "CrispAir 6-Quart Digital Air Fryer",
+    "description": "Large-capacity nonstick air fryer with 8 one-touch cooking presets, rapid 360-degree hot air circulation, and dishwasher-safe basket.",
+    "category": "Home & Kitchen",
+    "brand": "ChefEase",
+    "price": 99.00,
+    "in_stock": true,
+    "tags": ["air-fryer", "cooking", "kitchen", "nonstick"],
+    "attributes": {"capacity_qt": 6, "max_temp_f": 400}
+  },
+  {
+    "product_id": "SKU-3004",
+    "title": "Heritage 12-Inch Seasoned Cast Iron Skillet",
+    "description": "Pre-seasoned heavy-duty cast iron frying pan suitable for induction, oven, and campfire searing.",
+    "category": "Home & Kitchen",
+    "brand": "ChefEase",
+    "price": 39.50,
+    "in_stock": true,
+    "tags": ["cast-iron", "skillet", "pan", "cooking"],
+    "attributes": {"diameter_in": 12, "oven_safe": true}
+  },
+  {
+    "product_id": "SKU-3005",
+    "title": "CloudRest Cooling Memory Foam Pillow",
+    "description": "Contour cervical memory foam pillow with breathable bamboo cover for side and back sleepers experiencing neck stiffness.",
+    "category": "Home & Kitchen",
+    "brand": "SleepWell",
+    "price": 54.00,
+    "in_stock": true,
+    "tags": ["pillow", "memory-foam", "sleep", "neck-support", "cooling"],
+    "attributes": {"size": "Queen", "firmness": "Medium"}
+  },
+  {
+    "product_id": "SKU-4001",
+    "title": "TrailBlaze Waterproof Running Shoes",
+    "description": "Lightweight cushioned trail running sneakers with Vibram grip outsole and breathable waterproof membrane for wet terrain.",
+    "category": "Sports & Outdoors",
+    "brand": "StridePeak",
+    "price": 134.99,
+    "in_stock": true,
+    "tags": ["running", "shoes", "trail", "waterproof", "sneakers"],
+    "attributes": {"drop_mm": 8, "weight_oz": 9.8}
+  },
+  {
+    "product_id": "SKU-4002",
+    "title": "VelocityRoad Marathon Running Sneakers",
+    "description": "Responsive nitrogen-infused foam road running shoes engineered for tempo runs and marathon distance comfort.",
+    "category": "Sports & Outdoors",
+    "brand": "StridePeak",
+    "price": 149.99,
+    "in_stock": true,
+    "tags": ["running", "marathon", "sneakers", "cushion"],
+    "attributes": {"drop_mm": 6, "weight_oz": 7.9}
+  },
+  {
+    "product_id": "SKU-4003",
+    "title": "GlacierKeep 32oz Insulated Water Bottle",
+    "description": "Double-wall vacuum insulated stainless steel flask keeping drinks ice-cold for 24 hours or piping hot for 12 hours.",
+    "category": "Sports & Outdoors",
+    "brand": "HydroTrek",
+    "price": 32.00,
+    "in_stock": true,
+    "tags": ["water-bottle", "insulated", "stainless", "hiking", "hydration"],
+    "attributes": {"volume_oz": 32, "bpa_free": true}
+  },
+  {
+    "product_id": "SKU-4004",
+    "title": "ZenGrip 6mm Non-Slip Yoga Mat",
+    "description": "High-density eco-friendly TPE exercise and yoga mat with alignment markers and carrying strap.",
+    "category": "Sports & Outdoors",
+    "brand": "FlexFlow",
+    "price": 42.00,
+    "in_stock": true,
+    "tags": ["yoga", "mat", "fitness", "workout"],
+    "attributes": {"thickness_mm": 6, "length_in": 72}
+  },
+  {
+    "product_id": "SKU-4005",
+    "title": "AlpineShield 3-Layer Waterproof Rain Jacket",
+    "description": "Packable seam-sealed breathable hardshell jacket with adjustable storm hood for alpine hiking and heavy rain.",
+    "category": "Sports & Outdoors",
+    "brand": "PeakWear",
+    "price": 165.00,
+    "in_stock": true,
+    "tags": ["jacket", "rain", "waterproof", "hiking", "outerwear"],
+    "attributes": {"waterproof_mm": 20000, "breathable": true}
+  }
+]

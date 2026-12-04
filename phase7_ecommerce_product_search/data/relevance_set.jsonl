@@ -1,0 +1,12 @@
+{"query_id": "Q01", "query": "noise blocking headphones for long flights", "intent_type": "semantic", "relevant_ids": ["SKU-1001", "SKU-1002"]}
+{"query_id": "Q02", "query": "VoltCore 65W GaN", "intent_type": "keyword", "relevant_ids": ["SKU-1004"]}
+{"query_id": "Q03", "query": "lower back pain desk chair posture", "intent_type": "semantic", "relevant_ids": ["SKU-2001", "SKU-2002", "SKU-2003"]}
+{"query_id": "Q04", "query": "cast iron skillet pan", "intent_type": "keyword", "relevant_ids": ["SKU-3004"]}
+{"query_id": "Q05", "query": "barista espresso bean grinder", "intent_type": "mixed", "relevant_ids": ["SKU-3001", "SKU-3002"]}
+{"query_id": "Q06", "query": "marathon jogging sneakers cushion", "intent_type": "semantic", "relevant_ids": ["SKU-4002", "SKU-4001"]}
+{"query_id": "Q07", "query": "keep drinks cold hiking flask", "intent_type": "semantic", "relevant_ids": ["SKU-4003"]}
+{"query_id": "Q08", "query": "Alexa dimmable smart bulb", "intent_type": "keyword", "relevant_ids": ["SKU-1006"]}
+{"query_id": "Q09", "query": "neck stiffness cooling pillow", "intent_type": "mixed", "relevant_ids": ["SKU-3005"]}
+{"query_id": "Q10", "query": "waterproof hardshell rain jacket hiking", "intent_type": "mixed", "relevant_ids": ["SKU-4005", "SKU-4001"]}
+{"query_id": "Q11", "query": "fast charging USB-C laptop power adapter", "intent_type": "mixed", "relevant_ids": ["SKU-1004", "SKU-1005"]}
+{"query_id": "Q12", "query": "nonstick air fryer kitchen", "intent_type": "keyword", "relevant_ids": ["SKU-3003"]}

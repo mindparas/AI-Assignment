@@ -1,0 +1,93 @@
+"""Tests for idempotent content-hash delta ingestion."""
+
+from pathlib import Path
+
+from ecommerce_search.embeddings import DeterministicEmbedder
+from ecommerce_search.hashing import compute_product_hash
+from ecommerce_search.ingestion import DailyIngestionPipeline
+from ecommerce_search.models import Product
+from ecommerce_search.store import LocalVectorStore
+
+
+class CountingEmbedder(DeterministicEmbedder):
+    """Embedder wrapper that counts actual embedding calls."""
+
+    def __init__(self, dimension: int = 384) -> None:
+        super().__init__(dimension=dimension)
+        self.calls = 0
+
+    def embed_batch(self, texts: list[str]) -> list[list[float]]:
+        self.calls += len(texts)
+        return super().embed_batch(texts)
+
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
+
+def test_content_hash_is_deterministic_across_tag_order() -> None:
+    p1 = Product(
+        product_id="SKU-1",
+        title="Test Item",
+        description="A sample description",
+        category="Electronics",
+        brand="Acme",
+        price=19.99,
+        tags=["b", "a"],
+        attributes={"z": 1, "a": 2},
+    )
+    p2 = Product(
+        product_id="SKU-1",
+        title="Test   Item",
+        description="A sample   description",
+        category="Electronics",
+        brand="Acme",
+        price=19.990,
+        tags=["A", "b"],
+        attributes={"a": 2, "z": 1},
+    )
+    assert compute_product_hash(p1) == compute_product_hash(p2)
+
+
+def test_idempotent_rerun_and_delta_ingestion() -> None:
+    store = LocalVectorStore(":memory:")
+    embedder = CountingEmbedder()
+    pipeline = DailyIngestionPipeline(store=store, embedder=embedder)
+
+    # 1. Initial load (20 products)
+    r1 = pipeline.ingest_json_file(DATA_DIR / "catalog_v1.json")
+    assert r1.total_in_feed == 20
+    assert r1.inserted == 20
+    assert r1.updated == 0
+    assert r1.unchanged == 0
+    assert r1.deleted == 0
+    assert r1.embeddings_computed == 20
+    assert embedder.calls == 20
+    assert store.count_products() == 20
+
+    # 2. Exact rerun -> 0 embeddings computed!
+    r2 = pipeline.ingest_json_file(DATA_DIR / "catalog_v1.json")
+    assert r2.inserted == 0
+    assert r2.updated == 0
+    assert r2.unchanged == 20
+    assert r2.deleted == 0
+    assert r2.embeddings_computed == 0
+    assert embedder.calls == 20  # No new embedding calls
+
+    # 3. Delta catalog v2:
+    # - 2 updated (SKU-1001, SKU-1004)
+    # - 2 new (SKU-1007, SKU-4006)
+    # - 2 deleted (SKU-1003, SKU-2004)
+    # - 16 unchanged
+    r3 = pipeline.ingest_json_file(DATA_DIR / "catalog_v2_delta.json")
+    assert r3.total_in_feed == 20
+    assert r3.inserted == 2
+    assert r3.updated == 2
+    assert r3.unchanged == 16
+    assert r3.deleted == 2
+    assert r3.embeddings_computed == 4
+    assert embedder.calls == 24
+    assert store.count_products() == 20
+    assert store.get_product("SKU-1003") is None
+    assert store.get_product("SKU-2004") is None
+    assert store.get_product("SKU-1007") is not None
+    assert store.get_product("SKU-4006") is not None
