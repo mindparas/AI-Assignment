@@ -1,0 +1,12 @@
+{
+  "rows": 540,
+  "train_rows": 405,
+  "test_rows": 135,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "labels": [
+    "High",
+    "Medium",
+    "Low"
+  ]
+}

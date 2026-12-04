@@ -1,0 +1,45 @@
+{
+  "query": "I received a damaged product and want my money back.",
+  "embedding_backend": "ollama",
+  "embedding_model": "embeddinggemma-2:270m",
+  "transformer_available": true,
+  "transformer_note": null,
+  "documents": [
+    {
+      "document_id": 1,
+      "document": "I want a refund because my order arrived broken and unusable.",
+      "tfidf_cosine_similarity": 0.07807811018707221,
+      "transformer_embedding_similarity": 0.8828399777412415
+    },
+    {
+      "document_id": 2,
+      "document": "Please explain how to reset the password for my online account.",
+      "tfidf_cosine_similarity": 0.0,
+      "transformer_embedding_similarity": 0.6546144485473633
+    },
+    {
+      "document_id": 3,
+      "document": "The package arrived late, but the product is working correctly.",
+      "tfidf_cosine_similarity": 0.05616899206481539,
+      "transformer_embedding_similarity": 0.7206476926803589
+    },
+    {
+      "document_id": 4,
+      "document": "I would like to return this item and receive a refund to my card.",
+      "tfidf_cosine_similarity": 0.0,
+      "transformer_embedding_similarity": 0.8315016031265259
+    },
+    {
+      "document_id": 5,
+      "document": "Can you share the latest monthly sales report with the finance team?",
+      "tfidf_cosine_similarity": 0.0,
+      "transformer_embedding_similarity": 0.5881761908531189
+    },
+    {
+      "document_id": 6,
+      "document": "The product is damaged. Please arrange a replacement or refund.",
+      "tfidf_cosine_similarity": 0.1531138606699806,
+      "transformer_embedding_similarity": 0.846261203289032
+    }
+  ]
+}

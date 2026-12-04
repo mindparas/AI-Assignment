@@ -1,0 +1,6 @@
+cluster_id,segment,customers,avg_annual_income,avg_spending_score,avg_visits_per_month,avg_months_since_last_purchase,business_action
+0,Dormant / low engagement,100,35986.15,17.96,0.88,123.63,Start a reactivation campaign with a targeted incentive.
+1,High-potential spenders,100,75379.26,55.11,3.23,28.33,Offer relevant premium bundles and increase repeat purchases.
+2,High-value at risk,100,118959.43,81.35,1.74,92.4,Run a personal win-back campaign and address possible service issues.
+3,Champions,100,124356.43,87.69,8.9,4.25,"Reward loyalty, offer early access, and request referrals."
+4,Frequent value seekers,100,51553.05,38.35,11.08,7.91,"Use points, bundles, and cross-sell offers to protect visit frequency."

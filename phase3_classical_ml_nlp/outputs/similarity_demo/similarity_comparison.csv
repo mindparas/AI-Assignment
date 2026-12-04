@@ -1,0 +1,7 @@
+document_id,document,tfidf_cosine_similarity,transformer_embedding_similarity
+6,The product is damaged. Please arrange a replacement or refund.,0.1531138606699806,0.846261203289032
+1,I want a refund because my order arrived broken and unusable.,0.07807811018707221,0.8828399777412415
+3,"The package arrived late, but the product is working correctly.",0.05616899206481539,0.7206476926803589
+2,Please explain how to reset the password for my online account.,0.0,0.6546144485473633
+4,I would like to return this item and receive a refund to my card.,0.0,0.8315016031265259
+5,Can you share the latest monthly sales report with the finance team?,0.0,0.5881761908531189
