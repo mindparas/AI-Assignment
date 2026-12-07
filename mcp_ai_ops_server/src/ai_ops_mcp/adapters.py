@@ -120,3 +120,18 @@ def list_docs_op() -> list[str]:
     if not DOCS_DIR.exists():
         return []
     return sorted(p.name for p in DOCS_DIR.glob("*.md"))
+
+
+def ensure_seed_data() -> dict:
+    """Pre-seed Phase 6 SQLite DB and Phase 7 E-Commerce catalog on startup."""
+    initialize_database(DB_PATH)
+    _, _, product_count = get_phase7_engine()
+    db_counts = {}
+    for tbl in sorted(ALLOWED_TABLES):
+        res = query_business_db_op(f"SELECT COUNT(*) FROM {tbl}")
+        db_counts[tbl] = res["rows"][0][0] if res.get("ok") and res["rows"] else 0
+    return {
+        "ecommerce_products": product_count,
+        "business_db_tables": db_counts,
+        "policy_docs": list_docs_op(),
+    }

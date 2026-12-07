@@ -2,14 +2,30 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
+from ai_ops_mcp.adapters import ensure_seed_data
 from ai_ops_mcp.client import AIOpsMCPClient
 from ai_ops_mcp.host import AIOpsMCPHost, DEFAULT_OLLAMA_MODEL, DEFAULT_OLLAMA_URL
 
-app = FastAPI(title="Unified AI Operations MCP Live Tester", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    ensure_seed_data()
+    yield
+
+
+app = FastAPI(title="Unified AI Operations MCP Live Tester", version="1.0.0", lifespan=lifespan)
+
+
+@app.get("/data/preview")
+def data_preview() -> dict:
+    """Return counts of pre-seeded e-commerce products, DB tables, and policy docs."""
+    return ensure_seed_data()
 
 
 class AskRequest(BaseModel):
@@ -69,9 +85,10 @@ def home() -> str:
   <p>Architecture: <strong>MCP Host (Ollama)</strong> &harr; <strong>MCP Client (stdio)</strong> &harr; <strong>MCP Server (Phase 6 + Phase 7)</strong> | <a href="/docs" target="_blank">/docs</a></p>
 
   <div class="card">
-    <h2>1. Inspect MCP Server Capabilities</h2>
+    <h2>1. Inspect MCP Server &amp; Predefined Data</h2>
     <button onclick="inspectMCP()">Discover MCP Tools &amp; Resources</button>
-    <pre id="inspectOut">Click to connect via MCP Client and list tools/resources...</pre>
+    <button onclick="previewData()">Check Predefined Seed Data</button>
+    <pre id="inspectOut">Click to inspect MCP tools or pre-loaded data...</pre>
   </div>
 
   <div class="card">
@@ -102,6 +119,10 @@ def home() -> str:
     async function inspectMCP() {{
       document.getElementById('inspectOut').textContent = 'Connecting over MCP stdio...';
       const res = await fetch('/mcp/inspect');
+      document.getElementById('inspectOut').textContent = JSON.stringify(await res.json(), null, 2);
+    }}
+    async function previewData() {{
+      const res = await fetch('/data/preview');
       document.getElementById('inspectOut').textContent = JSON.stringify(await res.json(), null, 2);
     }}
     async function askHost() {{
