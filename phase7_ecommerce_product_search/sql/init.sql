@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS products (
     tags         JSONB NOT NULL DEFAULT '[]'::jsonb,
     attributes   JSONB NOT NULL DEFAULT '{}'::jsonb,
     content_hash CHAR(64) NOT NULL,
-    embedding    vector(384) NOT NULL,
+    embedding    vector(1024) NOT NULL,
     search_tsv   tsvector GENERATED ALWAYS AS (
         setweight(to_tsvector('english', coalesce(title, '')), 'A') ||
         setweight(to_tsvector('english', coalesce(brand, '') || ' ' || coalesce(category, '')), 'B') ||

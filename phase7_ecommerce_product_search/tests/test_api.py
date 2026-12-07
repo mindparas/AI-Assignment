@@ -13,7 +13,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 def test_api_ingest_search_and_similar(tmp_path, monkeypatch) -> None:
     db_file = tmp_path / "api_test.db"
-    test_settings = Settings(storage_backend="local", local_db_path=str(db_file))
+    test_settings = Settings(storage_backend="local", local_db_path=str(db_file), embedding_provider="deterministic")
     monkeypatch.setattr(api, "get_settings", lambda: test_settings)
 
     client = TestClient(api.app)

@@ -15,11 +15,11 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://ecommerce:ecommerce_pass@localhost:5432/ecommerce_search"
     local_db_path: str = "data/local_catalog.db"
 
-    embedding_provider: Literal["deterministic", "ollama", "openai"] = "deterministic"
-    embedding_dim: int = 384
+    embedding_provider: Literal["deterministic", "ollama", "openai"] = "ollama"
+    embedding_dim: int = 1024
 
-    ollama_base_url: str = "http://localhost:11434"
-    ollama_embed_model: str = "nomic-embed-text"
+    ollama_base_url: str = "http://192.168.1.195:11434"
+    ollama_embed_model: str = "qwen3-embedding:0.6b"
 
     openai_api_key: str = ""
     openai_embed_model: str = "text-embedding-3-small"

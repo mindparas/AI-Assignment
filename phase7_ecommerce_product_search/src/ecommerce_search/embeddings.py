@@ -96,29 +96,50 @@ class DeterministicEmbedder:
 
 
 class OllamaEmbedder:
-    """Local Ollama embedding provider using /api/embeddings."""
+    """Local/LAN Ollama embedding provider using batch /api/embed (with /api/embeddings fallback)."""
 
-    def __init__(self, base_url: str, model: str, dimension: int = 384) -> None:
+    def __init__(self, base_url: str, model: str, dimension: int = 1024) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.dimension = dimension
 
-    def embed_text(self, text: str) -> list[float]:
-        resp = httpx.post(
-            f"{self.base_url}/api/embeddings",
-            json={"model": self.model, "prompt": text},
-            timeout=30.0,
-        )
-        resp.raise_for_status()
-        embedding = resp.json()["embedding"]
-        arr = np.asarray(embedding, dtype=np.float32)
+    @staticmethod
+    def _normalize(vec: list[float]) -> list[float]:
+        arr = np.asarray(vec, dtype=np.float32)
         norm = float(np.linalg.norm(arr))
         if norm > 0:
             arr /= norm
         return arr.tolist()
 
     def embed_batch(self, texts: list[str]) -> list[list[float]]:
-        return [self.embed_text(t) for t in texts]
+        if not texts:
+            return []
+        resp = httpx.post(
+            f"{self.base_url}/api/embed",
+            json={"model": self.model, "input": texts},
+            timeout=60.0,
+        )
+        if resp.status_code == 404:
+            return [self.embed_text(t) for t in texts]
+        resp.raise_for_status()
+        return [self._normalize(v) for v in resp.json()["embeddings"]]
+
+    def embed_text(self, text: str) -> list[float]:
+        resp = httpx.post(
+            f"{self.base_url}/api/embed",
+            json={"model": self.model, "input": text},
+            timeout=60.0,
+        )
+        if resp.status_code == 404:
+            resp = httpx.post(
+                f"{self.base_url}/api/embeddings",
+                json={"model": self.model, "prompt": text},
+                timeout=60.0,
+            )
+            resp.raise_for_status()
+            return self._normalize(resp.json()["embedding"])
+        resp.raise_for_status()
+        return self._normalize(resp.json()["embeddings"][0])
 
 
 class OpenAIEmbedder:
