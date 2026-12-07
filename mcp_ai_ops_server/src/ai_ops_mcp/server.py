@@ -32,10 +32,14 @@ def search_products(
     query: str,
     mode: Literal["hybrid", "semantic", "keyword"] = "hybrid",
     max_price: float | None = None,
-    category: str | None = None,
+    category: Literal["Electronics", "Office", "Home & Kitchen", "Sports & Outdoors"] | None = None,
     top_k: int = 5,
 ) -> dict:
-    """Search the e-commerce product catalog using semantic, keyword, or RRF hybrid search."""
+    """Search the e-commerce product catalog using semantic, keyword, or RRF hybrid search.
+
+    Only pass `category` if it is one of: Electronics, Office, Home & Kitchen, Sports & Outdoors.
+    Otherwise leave `category` unset so all categories are searched.
+    """
     items = search_products_op(
         query=query,
         mode=mode,
