@@ -4,11 +4,19 @@ Works on **Python 3.10, 3.11, 3.12+** (Ubuntu/Linux & macOS) without brittle `==
 
 ---
 
-## 1. Prerequisites Check
-Run from the repository root (`AI-Assignment`):
+## 1. Prerequisites & Python Installation (Ubuntu / Debian)
+Check your current Python version:
 ```bash
-python3 --version   # Must be 3.10 or higher
+python3 --version   # Needs 3.10 or higher (3.11 / 3.12 recommended)
 ```
+
+If Python 3, `venv`, or `pip` is missing (or older than 3.10), install Python 3.12 on Ubuntu/Debian:
+```bash
+sudo apt update && sudo apt install -y software-properties-common
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt update && sudo apt install -y python3.12 python3.12-venv python3.12-dev python3-pip
+```
+*(If using `python3.12` explicitly, replace `python3 -m venv .venv` below with `python3.12 -m venv .venv`, or link `python` via `sudo apt install -y python-is-python3`.)*
 
 ---
 
