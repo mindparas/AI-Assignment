@@ -16,7 +16,8 @@ This repository contains the complete, modular implementation, testing suites, a
 ├── phase5_ai_evaluation/                # Phase 5: 40-Case Golden Dataset, RAGAS/DeepEval, Eval Dashboard
 ├── phase6_database_rag_chatbots/        # Phase 6: Guarded NL-to-SQL Chat & Cited Documentation RAG
 ├── phase7_ecommerce_product_search/     # Phase 7: pgvector Search, SHA-256 Delta Ingestion, Hybrid RRF
-└── phase8_documentation_review/         # Phase 8: Decision Log, Model Comparison Research, Portfolio
+├── phase8_documentation_review/         # Phase 8: Decision Log, Model Comparison Research, Portfolio
+└── mcp_ai_ops_server/                   # MCP Server: Unified Tools, Resources & Prompts over Phase 6 & 7
 ```
 
 ---
@@ -57,3 +58,6 @@ This repository contains the complete, modular implementation, testing suites, a
 - **[DECISION_LOG.md](phase8_documentation_review/DECISION_LOG.md)**: 12 key architecture, database, ML, and security decisions.
 - **[MODEL_COMPARISON_RESEARCH.md](phase8_documentation_review/MODEL_COMPARISON_RESEARCH.md)**: 5 LLMs and 3 embedding models compared across Open-Source vs. Hosted deployment.
 - **[PORTFOLIO_PRESENTATION.md](phase8_documentation_review/PORTFOLIO_PRESENTATION.md)**: End-to-end architecture, limitations, and business trade-offs.
+
+### [Unified AI Operations MCP Server](mcp_ai_ops_server/README.md)
+- **MCP Protocol (`stdio` & `streamable-http`)**: Exposes Phase 6 (`query_business_db`, `search_documentation`, `db://schema`, `docs://catalog`) and Phase 7 (`search_products`, `similar_products`, `catalog://stats`) plus `support_triage_prompt` to any MCP-compatible AI client (`5 passed` in `pytest`).
