@@ -25,7 +25,9 @@ from ai_ops_mcp.server import (
 
 
 def test_product_search_and_similar_tools() -> None:
-    results = search_products("noise blocking headphones for flights", mode="hybrid", top_k=3)
+    resp = search_products("noise blocking headphones for flights", mode="hybrid", top_k=3)
+    assert resp["ok"] is True
+    results = resp["results"]
     assert len(results) == 3
     assert results[0]["product"]["product_id"] in {"SKU-1001", "SKU-1002"}
 

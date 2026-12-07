@@ -8,11 +8,18 @@ A **Model Context Protocol (MCP)** server built with the official Python `mcp` S
 
 ```mermaid
 flowchart LR
-    Client["MCP Client (Antigravity / Claude / Cursor / Inspector)"] <-->|stdio or Streamable HTTP| MCP["ai-ops-mcp (MCPServer)"]
+    User["User Query"] --> Host["MCP Host (host.py)\nOllama qwen3:8b Tool-Calling Loop"]
+    Host <--> Client["MCP Client (client.py)\nstdio JSON-RPC"]
+    Client <--> MCP["MCP Server (server.py)\nai-ops-mcp"]
     MCP -->|Tools & Resources| P6DB[("Phase 6 SQLite DB\n(Read-Only SELECT Guard)")]
     MCP -->|Tool & Resource| P6RAG["Phase 6 Docs RAG\n(Cited Policy Answers)"]
     MCP -->|Tools & Resource| P7Search["Phase 7 Product Search\n(Hybrid RRF + Similar SKUs)"]
 ```
+
+## Components
+- **MCP Server (`src/ai_ops_mcp/server.py`)**: Exposes Tools, Resources, and Prompts over `stdio` and `streamable-http`.
+- **MCP Client (`src/ai_ops_mcp/client.py`)**: Connects over `stdio`, discovers tools (converting schemas for Ollama), reads resources, and executes tool calls.
+- **MCP Host (`src/ai_ops_mcp/host.py`)**: Orchestrates an open-source Ollama LLM (`http://192.168.1.195:11434`, `qwen3:8b`) with the MCP Client in an agentic tool-calling loop.
 
 ## Exposed MCP Surface
 - **Tools**:
@@ -34,7 +41,15 @@ pip install -r requirements.txt
 PYTHONPATH=src pytest -v
 ```
 
-## Running the MCP Server
+## Running the MCP Host + Client + Server (with Ollama)
+```bash
+PYTHONPATH=src .venv/bin/python -m ai_ops_mcp.host \
+  "Find wireless headphones under 260 dollars, check our meal expense limit in docs, and count open support tickets." \
+  --ollama-url http://192.168.1.195:11434 \
+  --model qwen3:8b
+```
+
+## Running the MCP Server Standalone
 - **stdio** (for IDE / AI agent integration):
   ```bash
   PYTHONPATH=src .venv/bin/python -m ai_ops_mcp.server --transport stdio

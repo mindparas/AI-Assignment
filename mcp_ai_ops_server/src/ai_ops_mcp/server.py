@@ -34,15 +34,16 @@ def search_products(
     max_price: float | None = None,
     category: str | None = None,
     top_k: int = 5,
-) -> list[dict]:
+) -> dict:
     """Search the e-commerce product catalog using semantic, keyword, or RRF hybrid search."""
-    return search_products_op(
+    items = search_products_op(
         query=query,
         mode=mode,
         max_price=max_price,
         category=category,
         top_k=max(1, min(top_k, 20)),
     )
+    return {"ok": True, "query": query, "mode": mode, "count": len(items), "results": items}
 
 
 @mcp.tool()
