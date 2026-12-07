@@ -44,8 +44,8 @@ class Settings:
     openai_model: str = os.getenv("OPENAI_MODEL", "gpt-6-luna").strip()
     openai_input_usd_per_million: float = _float_env("OPENAI_INPUT_USD_PER_1M", 0.10)
     openai_output_usd_per_million: float = _float_env("OPENAI_OUTPUT_USD_PER_1M", 0.50)
-    ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-    ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen3.5:0.8b").strip()
+    ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.195:11434").rstrip("/")
+    ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen3:8b").strip()
     request_timeout_seconds: int = _int_env("LLM_TIMEOUT_SECONDS", 180)
     max_output_tokens: int = _int_env("LLM_MAX_OUTPUT_TOKENS", 256)
 

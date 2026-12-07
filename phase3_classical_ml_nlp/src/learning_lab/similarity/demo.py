@@ -35,7 +35,7 @@ def _ollama_embeddings(texts: list[str], base_url: str, model: str) -> np.ndarra
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=4) as response:
+        with urllib.request.urlopen(request, timeout=15) as response:
             body = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         details = exc.read().decode("utf-8", errors="replace")
@@ -72,7 +72,7 @@ def run_similarity_demo(
     embedding_backend = None
     embedding_model = None
     settings = Settings.load()
-    embedding_model = os.getenv("EMBEDDING_MODEL", "embeddinggemma-2:270m").strip()
+    embedding_model = os.getenv("EMBEDDING_MODEL", "qwen3-embedding:0.6b").strip()
     try:
         vectors = _ollama_embeddings([query, *documents], settings.ollama_base_url, embedding_model)
         embedding_scores = cosine_similarity(vectors[0:1], vectors[1:]).ravel()

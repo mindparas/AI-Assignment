@@ -32,8 +32,9 @@ tab_sql, tab_rag, tab_reference = st.tabs([
 with tab_sql:
     st.subheader("Ask questions about the sample business database")
     st.markdown("Examples: `Show all customers in Ahmedabad`, `List pending orders`, `What is the total revenue?`, `Show open support tickets`.")
-    sql_provider_options = ["rule-based"] + [k for k in available if k != "extractive_baseline"]
-    sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, key="sql_provider")
+    sql_provider_options = [k for k in available if k != "extractive_baseline"] + ["rule-based"]
+    sql_default_idx = sql_provider_options.index("ollama") if "ollama" in sql_provider_options else 0
+    sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, index=sql_default_idx, key="sql_provider")
     sql_question = st.text_input("Your database question", placeholder="Show all customers in Ahmedabad", key="sql_question")
     if st.button("Run database query", type="primary", key="sql_run") and sql_question.strip():
         generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
@@ -63,8 +64,13 @@ with tab_rag:
     rag_provider_options = list(available.keys())
     embedding_mode = st.selectbox("Retrieval embeddings", ["tfidf", "sentence-transformers"],
                                   help="TF-IDF works offline. Sentence Transformers downloads a local embedding model on first use.")
+    rag_default_idx = (
+        rag_provider_options.index("ollama")
+        if "ollama" in rag_provider_options
+        else (rag_provider_options.index("extractive_baseline") if "extractive_baseline" in rag_provider_options else 0)
+    )
     rag_provider_name = st.selectbox("Answer generation", rag_provider_options,
-                                     index=rag_provider_options.index("extractive_baseline") if "extractive_baseline" in rag_provider_options else 0,
+                                     index=rag_default_idx,
                                      format_func=lambda key: provider_labels[key], key="rag_provider")
     rag_question = st.text_input("Ask a policy or product question", placeholder="How many annual leave days do employees get?", key="rag_question")
     if st.button("Ask documentation", type="primary", key="rag_run") and rag_question.strip():
