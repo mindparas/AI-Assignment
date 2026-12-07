@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -9,129 +8,26 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import streamlit as st
 
-from phase56.config import DB_PATH, DOCS_DIR, GOLDEN_DATASET, OUTPUT_DIR, load_env_file
+from phase56.config import DB_PATH, DOCS_DIR, load_env_file
 from phase56.database import initialize_database, table_schema_text
 from phase56.database_chat import ask_database
 from phase56.document_chat import DocumentationChatbot
-from phase56.evaluator import aggregate_results, load_golden_dataset, run_evaluation, run_rag_evaluation
-from phase56.frameworks import run_deepeval, run_ragas
 from phase56.ingestion import ingest_uploaded_file
 from phase56.providers import configured_generators
 
 load_env_file()
 initialize_database(DB_PATH)
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-st.set_page_config(page_title="Phase 5 & 6 | AI Evaluation + Chatbots", page_icon="🧪", layout="wide")
-st.title("Phase 5 & 6 — AI Evaluation & Chatbots")
-st.caption("LLM evaluation dashboard · Safe natural-language SQL · Documentation RAG with citations")
+st.set_page_config(page_title="Phase 6 | Database Chat + Documentation RAG", page_icon="💬", layout="wide")
+st.title("Phase 6 — Database Chat & Documentation Chatbot")
+st.caption("Safe natural-language SQL · Documentation RAG with citations and 'I don't know' guardrails")
 
 available = configured_generators()
 provider_labels = {key: f"{key} ({value.model})" for key, value in available.items()}
 
-def read_latest() -> list[dict]:
-    latest = OUTPUT_DIR / "latest_evaluation.json"
-    if not latest.exists():
-        return []
-    try:
-        return json.loads(latest.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return []
-
-
-tab_eval, tab_sql, tab_rag, tab_reference = st.tabs([
-    "Model Evaluation", "Database Chat", "Documentation Chat", "Schema & Project Notes"
+tab_sql, tab_rag, tab_reference = st.tabs([
+    "Database Chat", "Documentation Chat", "Schema & Safety Notes"
 ])
-
-with tab_eval:
-    st.subheader("Run the golden test set")
-    cases = load_golden_dataset(GOLDEN_DATASET)
-    st.write(f"Golden dataset: **{len(cases)} questions**. Every selected provider receives the same question and evidence context.")
-    chosen = st.multiselect(
-        "Providers to compare",
-        options=list(available.keys()),
-        default=["extractive_baseline"] if "extractive_baseline" in available else list(available.keys()),
-        format_func=lambda key: provider_labels[key],
-    )
-    left, right = st.columns([1, 2])
-    with left:
-        run_clicked = st.button("Run evaluation", type="primary", disabled=not chosen, use_container_width=True)
-    with right:
-        st.caption("The extractive baseline is an offline reference baseline, not an LLM. Add an OpenAI key or enable Ollama to compare generative models.")
-    if run_clicked:
-        with st.spinner("Running the same 40 questions against each selected provider..."):
-            run_id, records = run_evaluation(cases, [available[name] for name in chosen], OUTPUT_DIR)
-        st.success(f"Evaluation completed. Run ID: {run_id}")
-        st.session_state["evaluation_records"] = records
-
-    records = st.session_state.get("evaluation_records") or read_latest()
-    if records:
-        st.subheader("Comparison summary")
-        summary = aggregate_results(records)
-        st.dataframe(summary, use_container_width=True, hide_index=True)
-        chart_rows = [{"Provider": r["provider"], "Accuracy": r["accuracy"], "Relevance": r["relevance"]} for r in summary]
-        st.bar_chart(chart_rows, x="Provider", y=["Accuracy", "Relevance"])
-        st.subheader("Per-question results")
-        st.dataframe(records, use_container_width=True, hide_index=True)
-        st.download_button("Download evaluation CSV", (OUTPUT_DIR / f"evaluation_{records[0]['run_id']}.csv").read_bytes()
-                           if (OUTPUT_DIR / f"evaluation_{records[0]['run_id']}.csv").exists() else "",
-                           file_name="phase5_evaluation.csv", mime="text/csv")
-
-        st.divider()
-        st.subheader("Validate the full documentation RAG pipeline")
-        st.caption("This run evaluates actual retrieval + answer generation, rather than giving each model the golden reference context directly.")
-        rag_eval_provider = st.selectbox("RAG answer provider", list(available.keys()),
-                                         index=list(available.keys()).index("extractive_baseline") if "extractive_baseline" in available else 0,
-                                         format_func=lambda key: provider_labels[key], key="rag_eval_provider")
-        rag_eval_embedding = st.selectbox("RAG embedding method", ["tfidf", "sentence-transformers"], key="rag_eval_embedding")
-        if st.button("Run 40-question RAG evaluation", type="primary"):
-            with st.spinner("Retrieving documentation and evaluating every golden question..."):
-                rag_run_id, rag_records = run_rag_evaluation(
-                    cases, DOCS_DIR, available[rag_eval_provider], OUTPUT_DIR, rag_eval_embedding
-                )
-            st.session_state["rag_evaluation_records"] = rag_records
-            st.success(f"RAG evaluation completed. Run ID: {rag_run_id}")
-        rag_records = st.session_state.get("rag_evaluation_records")
-        if rag_records is None:
-            latest_rag_path = OUTPUT_DIR / "latest_rag_evaluation.json"
-            if latest_rag_path.exists():
-                try:
-                    rag_records = json.loads(latest_rag_path.read_text(encoding="utf-8"))
-                except (json.JSONDecodeError, OSError):
-                    rag_records = []
-        if rag_records:
-            st.dataframe(aggregate_results(rag_records), use_container_width=True, hide_index=True)
-            st.dataframe(rag_records, use_container_width=True, hide_index=True)
-
-        st.divider()
-        st.subheader("Framework-based evaluation")
-        st.caption("These are LLM-as-a-judge runs and may incur API cost. They are separate from the lightweight offline scores above.")
-        framework_source = st.selectbox("Evaluation output source", ["Model comparison", "Full RAG pipeline"], key="framework_source")
-        framework_records = (rag_records or []) if framework_source == "Full RAG pipeline" else records
-        if not framework_records:
-            st.info("Run a full RAG evaluation first to evaluate that output source.")
-            framework_records = records
-        framework_provider = st.selectbox("Evaluate provider output", options=sorted({r["provider"] for r in framework_records}), key="framework_provider")
-        framework_rows = [r for r in framework_records if r["provider"] == framework_provider]
-        c1, c2 = st.columns(2)
-        with c1:
-            if st.button("Run RAGAS judge", use_container_width=True):
-                try:
-                    result = run_ragas(framework_rows, OUTPUT_DIR)
-                    st.success(f"RAGAS completed for {result['count']} cases. Saved: {result['path']}")
-                    st.json(result["scores"][:5])
-                except Exception as exc:
-                    st.error(str(exc))
-        with c2:
-            if st.button("Run DeepEval judges", use_container_width=True):
-                try:
-                    result = run_deepeval(framework_rows, OUTPUT_DIR, limit=20)
-                    st.success(f"DeepEval completed for {result['count']} cases. Saved: {result['path']}")
-                    st.json(result["scores"][:5])
-                except Exception as exc:
-                    st.error(str(exc))
-    else:
-        st.info("Run an evaluation to populate the comparison dashboard. The first run works offline with the extractive baseline.")
 
 with tab_sql:
     st.subheader("Ask questions about the sample business database")
@@ -196,11 +92,4 @@ with tab_reference:
 3. Validate the statement before execution; reject write commands, comments, multiple statements, and unapproved tables.
 4. Open the database with read-only permissions, enforce a 100-row cap, and stop queries after 3 seconds.
 5. Display the generated SQL alongside the result so a user can review what was executed.
-
-This is a learning proof of concept, not a production authorization layer. A production system also needs user identity, row-level access controls, audit logs, schema-aware parsing, and database-side least-privilege credentials.
 """)
-    st.subheader("Golden dataset")
-    st.write("40 curated question/reference/context rows live in `data/golden_dataset.jsonl`. Review and edit these cases before treating their metrics as a formal benchmark.")
-    st.subheader("Metric definitions")
-    st.markdown("- **Accuracy:** recall of curated expected keywords in the generated answer.\n- **Keyword F1:** precision/recall balance for those keywords.\n- **Relevance:** lexical overlap between the question and answer.\n- **Latency:** measured wall-clock generation time.\n- **Cost:** provider usage × configured per-token rates; Ollama reports zero API cost.\n- **Failure rate:** fraction of calls returning an error.")
-    st.warning("The built-in accuracy/relevance scores are transparent lightweight metrics. RAGAS and DeepEval add LLM-judge metrics, which should be calibrated against human-reviewed examples.")

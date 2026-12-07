@@ -55,13 +55,25 @@ with tab_eval:
     if latest_records:
         st.subheader("Aggregated Summary")
         st.dataframe(aggregate_results(latest_records), use_container_width=True)
+        judge_provider = st.selectbox(
+            "LLM-as-a-Judge Provider (RAGAS & DeepEval)",
+            options=["auto", "ollama", "openai"],
+            index=0,
+            help="auto uses OpenAI if OPENAI_API_KEY is set, otherwise local Ollama",
+        )
         col1, col2 = st.columns(2)
         with col1:
             if st.button("Run RAGAS Adapter"):
-                st.json(run_ragas(latest_records[:5]))
+                try:
+                    st.json(run_ragas(latest_records[:5], OUTPUT_DIR, judge_provider=judge_provider))
+                except Exception as exc:
+                    st.warning(f"RAGAS unavailable: {exc}")
         with col2:
             if st.button("Run DeepEval Adapter"):
-                st.json(run_deepeval(latest_records[:5]))
+                try:
+                    st.json(run_deepeval(latest_records[:5], OUTPUT_DIR, judge_provider=judge_provider))
+                except Exception as exc:
+                    st.warning(f"DeepEval unavailable: {exc}")
         st.subheader("Per-Case Results")
         st.dataframe(latest_records, use_container_width=True)
 

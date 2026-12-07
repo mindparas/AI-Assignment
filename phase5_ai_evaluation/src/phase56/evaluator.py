@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Iterable
 
 from .providers import TextGenerator
-from .document_chat import DocumentationChatbot
 from .text_utils import keyword_scores, lexical_relevance
 
 
@@ -67,6 +66,7 @@ def run_rag_evaluation(cases: list[dict], docs_dir: Path, generator: TextGenerat
                       output_dir: Path, embedding_mode: str = "tfidf") -> tuple[str, list[dict]]:
     """Evaluate the real retriever+generator path against the same golden questions."""
     import time
+    from .document_chat import DocumentationChatbot
 
     output_dir.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_rag"
