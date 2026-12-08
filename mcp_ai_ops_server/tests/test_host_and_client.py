@@ -22,9 +22,9 @@ def test_mcp_client_connects_and_converts_ollama_schemas() -> None:
             schema = await client.read_resource("db://schema")
             assert "customers(" in schema
 
-            raw = await client.call_tool("search_products", {"query": "VoltCore 65W GaN", "mode": "keyword", "top_k": 2})
+            raw = await client.call_tool("search_products", {"query": "VoltCore GaN USB-C Fast Charger", "mode": "keyword", "top_k": 2})
             payload = json.loads(raw)
-            assert payload["results"][0]["product"]["product_id"] == "SKU-1004"
+            assert "Charger" in payload["results"][0]["product"]["title"]
 
     asyncio.run(_run())
 

@@ -74,7 +74,12 @@ def run_similarity_demo(
     settings = Settings.load()
     embedding_model = os.getenv("EMBEDDING_MODEL", "qwen3-embedding:0.6b").strip()
     try:
-        vectors = _ollama_embeddings([query, *documents], settings.ollama_base_url, embedding_model)
+        q_input = (
+            f"Instruct: Given a customer query, retrieve the most semantically similar message.\nQuery: {query}"
+            if "qwen3-embedding" in embedding_model.lower()
+            else query
+        )
+        vectors = _ollama_embeddings([q_input, *documents], settings.ollama_base_url, embedding_model)
         embedding_scores = cosine_similarity(vectors[0:1], vectors[1:]).ravel()
         embedding_backend = "ollama"
         transformer_available = True

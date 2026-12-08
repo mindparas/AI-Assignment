@@ -20,12 +20,17 @@ class DocumentationChatbot:
 
     def ask(self, question: str) -> dict:
         matches = self.retriever.search(question, self.top_k)
-        query_terms = set(tokens(question))
-        min_matches = min(2, len(query_terms)) if query_terms else 1
-        useful = [
-            (chunk, score) for chunk, score in matches
-            if score >= self.min_relevance and len(query_terms & set(tokens(chunk.text))) >= min_matches
-        ]
+        is_lexical = self.embedding_mode == "tfidf" or getattr(self.retriever, "_fallback", None) is not None
+        if is_lexical:
+            query_terms = set(tokens(question))
+            min_matches = min(2, len(query_terms)) if query_terms else 1
+            useful = [
+                (chunk, score) for chunk, score in matches
+                if score >= self.min_relevance and len(query_terms & set(tokens(chunk.text))) >= min_matches
+            ]
+        else:
+            semantic_min = max(self.min_relevance, 0.45)
+            useful = [(chunk, score) for chunk, score in matches if score >= semantic_min]
         if not useful:
             return {
                 "answer": "I don't know based on the available documentation.",

@@ -72,7 +72,7 @@ class AIOpsMCPHost:
                 "You are an AI Operations Assistant connected to an MCP server. "
                 "Use the available MCP tools to answer accurately. Never invent database rows, "
                 "SKUs, or policy rules. For search_products, only set `category` if it is one of "
-                "['Electronics', 'Office', 'Home & Kitchen', 'Sports & Outdoors']; otherwise omit `category`. "
+                "['Electronics', 'Office', 'Home & Kitchen', 'Sports & Outdoors', 'Apparel']; otherwise omit `category`. "
                 "For SQL queries, obey this schema:\n"
                 f"{schema_context}"
             )

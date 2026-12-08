@@ -62,8 +62,8 @@ with tab_rag:
             except Exception as exc:
                 st.error(f"Could not add {upload.name}: {exc}")
     rag_provider_options = list(available.keys())
-    embedding_mode = st.selectbox("Retrieval embeddings", ["tfidf", "sentence-transformers"],
-                                  help="TF-IDF works offline. Sentence Transformers downloads a local embedding model on first use.")
+    embedding_mode = st.selectbox("Retrieval embeddings", ["ollama", "tfidf", "sentence-transformers"],
+                                  help="Ollama uses qwen3-embedding:0.6b (with TF-IDF fallback). TF-IDF works offline.")
     rag_default_idx = (
         rag_provider_options.index("ollama")
         if "ollama" in rag_provider_options

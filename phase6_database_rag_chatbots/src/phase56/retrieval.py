@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import json
 import math
+import os
 import re
+import urllib.error
+import urllib.request
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -108,7 +112,64 @@ class SentenceTransformerRetriever:
         return sorted(scored, key=lambda item: item[1], reverse=True)[:top_k]
 
 
+class OllamaEmbeddingRetriever:
+    """Dense-vector retriever using Ollama /api/embed (e.g. qwen3-embedding:0.6b) with TF-IDF fallback."""
+
+    def __init__(self, chunks: list[Chunk], base_url: str | None = None, model: str | None = None):
+        self.chunks = chunks
+        raw_url = base_url or os.getenv("OLLAMA_BASE_URL", "http://192.168.1.195:11434")
+        self.base_url = raw_url.removesuffix("/v1").rstrip("/")
+        self.model = model or os.getenv("OLLAMA_EMBED_MODEL", "qwen3-embedding:0.6b")
+        self._fallback: TfidfRetriever | None = None
+        self.vectors: list[list[float]] = []
+        if chunks:
+            try:
+                self.vectors = self._embed([c.text for c in chunks])
+            except Exception:
+                self._fallback = TfidfRetriever(chunks)
+
+    def _embed(self, texts: list[str]) -> list[list[float]]:
+        payload = json.dumps({"model": self.model, "input": texts}).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.base_url}/api/embed",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        raw_vecs = data.get("embeddings") or []
+        normed: list[list[float]] = []
+        for vec in raw_vecs:
+            norm = math.sqrt(sum(float(x) * float(x) for x in vec)) or 1.0
+            normed.append([float(x) / norm for x in vec])
+        return normed
+
+    def search(self, query: str, top_k: int = 3) -> list[tuple[Chunk, float]]:
+        if not self.chunks:
+            return []
+        if self._fallback is not None:
+            return self._fallback.search(query, top_k=top_k)
+        q_text = (
+            f"Instruct: Given a policy or support question, retrieve the most relevant documentation passage.\nQuery: {query}"
+            if "qwen3-embedding" in self.model.lower()
+            else query
+        )
+        try:
+            q_vec = self._embed([q_text])[0]
+        except Exception:
+            self._fallback = TfidfRetriever(self.chunks)
+            return self._fallback.search(query, top_k=top_k)
+        scored = [
+            (chunk, sum(a * b for a, b in zip(q_vec, vec)))
+            for chunk, vec in zip(self.chunks, self.vectors)
+        ]
+        return sorted(scored, key=lambda item: item[1], reverse=True)[:top_k]
+
+
 def build_retriever(chunks: list[Chunk], mode: str = "tfidf"):
+    if mode == "ollama":
+        return OllamaEmbeddingRetriever(chunks)
     if mode == "sentence-transformers":
         return SentenceTransformerRetriever(chunks)
     return TfidfRetriever(chunks)

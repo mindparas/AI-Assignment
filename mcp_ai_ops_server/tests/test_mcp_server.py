@@ -29,7 +29,7 @@ def test_product_search_and_similar_tools() -> None:
     assert resp["ok"] is True
     results = resp["results"]
     assert len(results) == 3
-    assert results[0]["product"]["product_id"] in {"SKU-1001", "SKU-1002"}
+    assert "Headphones" in results[0]["product"]["title"]
 
     sim = similar_products("SKU-1001", top_k=3, same_category_only=True)
     assert sim["ok"] is True

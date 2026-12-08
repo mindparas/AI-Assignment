@@ -105,7 +105,7 @@ def query_business_db_op(sql: str) -> dict:
 
 def search_documentation_op(question: str) -> dict:
     """Query the Phase 6 documentation RAG chatbot with citations and 'I don't know' fallback."""
-    bot = DocumentationChatbot(DOCS_DIR, embedding_mode="tfidf")
+    bot = DocumentationChatbot(DOCS_DIR, embedding_mode="ollama")
     return bot.ask(question)
 
 
