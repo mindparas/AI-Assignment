@@ -46,6 +46,8 @@ def main() -> None:
         rrf_k=settings.rrf_k,
         semantic_weight=settings.semantic_weight,
         keyword_weight=settings.keyword_weight,
+        min_semantic_score=settings.min_semantic_score,
+        relative_score_cutoff=settings.relative_score_cutoff,
     )
 
     if args.command == "ingest":

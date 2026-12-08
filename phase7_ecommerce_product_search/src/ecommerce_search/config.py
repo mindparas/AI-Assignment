@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     semantic_weight: float = 0.6
     keyword_weight: float = 0.4
+    min_semantic_score: float = 0.56
+    relative_score_cutoff: float = 0.72
 
 
 @lru_cache(maxsize=1)

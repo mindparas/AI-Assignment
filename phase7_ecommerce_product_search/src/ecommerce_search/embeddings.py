@@ -111,18 +111,23 @@ class OllamaEmbedder:
             arr /= norm
         return arr.tolist()
 
-    def embed_batch(self, texts: list[str]) -> list[list[float]]:
+    def embed_batch(self, texts: list[str], batch_size: int = 50) -> list[list[float]]:
         if not texts:
             return []
-        resp = httpx.post(
-            f"{self.base_url}/api/embed",
-            json={"model": self.model, "input": texts},
-            timeout=60.0,
-        )
-        if resp.status_code == 404:
-            return [self.embed_text(t) for t in texts]
-        resp.raise_for_status()
-        return [self._normalize(v) for v in resp.json()["embeddings"]]
+        all_vectors: list[list[float]] = []
+        for start in range(0, len(texts), batch_size):
+            chunk = texts[start : start + batch_size]
+            resp = httpx.post(
+                f"{self.base_url}/api/embed",
+                json={"model": self.model, "input": chunk},
+                timeout=120.0,
+            )
+            if resp.status_code == 404:
+                all_vectors.extend(self.embed_text(t) for t in chunk)
+            else:
+                resp.raise_for_status()
+                all_vectors.extend(self._normalize(v) for v in resp.json()["embeddings"])
+        return all_vectors
 
     def embed_text(self, text: str) -> list[float]:
         resp = httpx.post(

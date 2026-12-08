@@ -1,4 +1,4 @@
-"""Semantic, keyword, hybrid (RRF), and similar-product search engine."""
+"""Semantic, keyword, hybrid (RRF), and similar-product search engine with relevance filtering."""
 
 from ecommerce_search.embeddings import EmbeddingProvider
 from ecommerce_search.models import SearchFilters, SearchResult
@@ -15,12 +15,23 @@ class ProductSearchEngine:
         rrf_k: int = 60,
         semantic_weight: float = 0.6,
         keyword_weight: float = 0.4,
+        min_semantic_score: float = 0.35,
+        relative_score_cutoff: float = 0.72,
     ) -> None:
         self.store = store
         self.embedder = embedder
         self.rrf_k = rrf_k
         self.semantic_weight = semantic_weight
         self.keyword_weight = keyword_weight
+        self.min_semantic_score = min_semantic_score
+        self.relative_score_cutoff = relative_score_cutoff
+
+    def _filter_semantic_relevance(self, results: list[SearchResult]) -> list[SearchResult]:
+        if not results:
+            return []
+        top_score = results[0].score
+        threshold = max(self.min_semantic_score, top_score * self.relative_score_cutoff)
+        return [r for r in results if r.score >= threshold]
 
     def semantic_search(
         self,
@@ -28,9 +39,10 @@ class ProductSearchEngine:
         top_k: int = 10,
         filters: SearchFilters | None = None,
     ) -> list[SearchResult]:
-        """Search products by dense embedding cosine similarity."""
+        """Search products by dense embedding cosine similarity, keeping only relevant hits."""
         q_emb = self.embedder.embed_text(query)
-        return self.store.semantic_search(q_emb, top_k=top_k, filters=filters)
+        raw = self.store.semantic_search(q_emb, top_k=max(top_k * 3, 25), filters=filters)
+        return self._filter_semantic_relevance(raw)[:top_k]
 
     def keyword_search(
         self,
@@ -38,7 +50,7 @@ class ProductSearchEngine:
         top_k: int = 10,
         filters: SearchFilters | None = None,
     ) -> list[SearchResult]:
-        """Search products by full-text lexical ranking."""
+        """Search products by full-text lexical ranking, keeping only relevant hits."""
         return self.store.keyword_search(query, top_k=top_k, filters=filters)
 
     def hybrid_search(
@@ -48,7 +60,7 @@ class ProductSearchEngine:
         filters: SearchFilters | None = None,
         candidate_pool: int = 30,
     ) -> list[SearchResult]:
-        """Combine semantic and keyword rankings using weighted Reciprocal Rank Fusion (RRF)."""
+        """Combine relevant semantic and keyword rankings using weighted Reciprocal Rank Fusion (RRF)."""
         sem_results = self.semantic_search(query, top_k=candidate_pool, filters=filters)
         kw_results = self.keyword_search(query, top_k=candidate_pool, filters=filters)
 
@@ -97,20 +109,16 @@ class ProductSearchEngine:
 
         source_product, source_embedding = found
         filters = SearchFilters(category=source_product.category) if same_category_only else None
-        candidates = self.store.semantic_search(source_embedding, top_k=top_k + 1, filters=filters)
+        candidates = self.store.semantic_search(source_embedding, top_k=max(top_k * 3, 25), filters=filters)
+        non_self = [r for r in candidates if r.product.product_id != product_id]
+        relevant = self._filter_semantic_relevance(non_self)
 
-        recommendations: list[SearchResult] = []
-        for res in candidates:
-            if res.product.product_id == product_id:
-                continue
-            recommendations.append(
-                SearchResult(
-                    product=res.product,
-                    score=res.score,
-                    mode="similar",
-                    semantic_score=res.semantic_score,
-                )
+        return [
+            SearchResult(
+                product=res.product,
+                score=res.score,
+                mode="similar",
+                semantic_score=res.semantic_score,
             )
-            if len(recommendations) >= top_k:
-                break
-        return recommendations
+            for res in relevant[:top_k]
+        ]

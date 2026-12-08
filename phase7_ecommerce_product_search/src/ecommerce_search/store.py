@@ -13,6 +13,10 @@ from ecommerce_search.config import Settings
 from ecommerce_search.models import IngestionReport, Product, SearchFilters, SearchResult
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
+STOPWORDS = {
+    "a", "an", "the", "and", "or", "for", "of", "to", "in", "on", "with",
+    "by", "from", "at", "is", "are", "was", "be", "best", "good", "under", "over",
+}
 
 
 class VectorStore(Protocol):
@@ -226,9 +230,12 @@ class LocalVectorStore:
         top_k: int = 10,
         filters: SearchFilters | None = None,
     ) -> list[SearchResult]:
-        q_tokens = TOKEN_RE.findall(query.lower())
+        raw_tokens = TOKEN_RE.findall(query.lower())
+        q_tokens = [t for t in raw_tokens if t not in STOPWORDS] or raw_tokens
         if not q_tokens:
             return []
+        unique_q = set(q_tokens)
+        min_matched_tokens = 1 if len(unique_q) == 1 else max(2, math.ceil(len(unique_q) * 0.6))
 
         rows = self._conn.execute("SELECT * FROM products").fetchall()
         docs: list[tuple[Product, list[str], list[str]]] = []
@@ -250,8 +257,11 @@ class LocalVectorStore:
         total_docs = max(len(docs), 1)
         scored: list[SearchResult] = []
         for product, title_tokens, body_tokens in docs:
+            doc_token_set = set(title_tokens + body_tokens)
+            if len(unique_q & doc_token_set) < min_matched_tokens:
+                continue
             score = 0.0
-            for q_tok in q_tokens:
+            for q_tok in unique_q:
                 tf_title = title_tokens.count(q_tok)
                 tf_body = body_tokens.count(q_tok)
                 if tf_title == 0 and tf_body == 0:
@@ -264,7 +274,11 @@ class LocalVectorStore:
                 scored.append(SearchResult(product=product, score=score, mode="keyword", keyword_score=score))
 
         scored.sort(key=lambda r: r.score, reverse=True)
-        return scored[:top_k]
+        if not scored:
+            return []
+        top_score = scored[0].score
+        filtered = [r for r in scored if r.score >= top_score * 0.45]
+        return filtered[:top_k]
 
     def record_ingestion_run(self, report: IngestionReport) -> None:
         with self._conn:
