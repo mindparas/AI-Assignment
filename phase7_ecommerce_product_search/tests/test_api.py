@@ -25,7 +25,7 @@ def test_api_ingest_search_and_similar(tmp_path, monkeypatch) -> None:
     products = json.loads((DATA_DIR / "catalog_v1.json").read_text(encoding="utf-8"))
     ingest_resp = client.post("/ingest", json={"feed_source": "test", "products": products})
     assert ingest_resp.status_code == 200
-    assert ingest_resp.json()["inserted"] == 520
+    assert ingest_resp.json()["inserted"] == 600
 
     search_resp = client.get("/search", params={"q": "noise blocking headphones", "mode": "hybrid", "top_k": 3})
     assert search_resp.status_code == 200

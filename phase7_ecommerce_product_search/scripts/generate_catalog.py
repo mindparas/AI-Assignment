@@ -243,6 +243,42 @@ FAMILIES = [
         "tags": ["air-purifier", "hepa", "allergies", "bedroom", "filter"],
         "models": ["300 SqFt Quiet", "500 SqFt Smart", "800 SqFt Living", "200 SqFt Desk", "450 SqFt Pet"],
     },
+    {
+        "prefix": "Adjustable Cotton Cap",
+        "category": "Apparel",
+        "brands": ["PeakWear", "UrbanThread", "StridePeak", "SunShade"],
+        "base_price": 22.0,
+        "desc": "Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+        "tags": ["cap", "hat", "baseball-cap", "running-cap", "apparel"],
+        "models": ["Classic Baseball", "Mesh Trucker", "DryFit Running", "Washed Dad Hat", "Snapback Flat"],
+    },
+    {
+        "prefix": "Oxford Button-Down Shirt",
+        "category": "Apparel",
+        "brands": ["UrbanThread", "LoomCraft", "TailorFit", "NorthWeave"],
+        "base_price": 48.0,
+        "desc": "Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+        "tags": ["shirt", "button-down", "oxford", "formal", "casual", "apparel"],
+        "models": ["Slim Oxford", "Linen Breeze", "Stretch Poplin", "Flannel Plaid", "Chambray Work"],
+    },
+    {
+        "prefix": "Combed Cotton T-Shirt",
+        "category": "Apparel",
+        "brands": ["UrbanThread", "PureTee", "BasicCraft", "NorthWeave"],
+        "base_price": 19.0,
+        "desc": "Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+        "tags": ["t-shirt", "tshirt", "tee", "cotton", "crewneck", "apparel"],
+        "models": ["Crewneck Classic", "V-Neck Slim", "Heavyweight Tee", "Moisture-Wick", "Long-Sleeve Tee"],
+    },
+    {
+        "prefix": "Men's Stretch Denim Jeans",
+        "category": "Apparel",
+        "brands": ["DenimForge", "UrbanThread", "RuggedWear", "TailorFit"],
+        "base_price": 59.0,
+        "desc": "Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+        "tags": ["jeans", "denim", "men", "pants", "trousers", "apparel"],
+        "models": ["Slim-Fit Indigo", "Straight-Leg Dark", "Athletic Taper", "Relaxed Vintage", "Black Selvedge"],
+    },
 ]
 
 
@@ -275,7 +311,7 @@ def build_catalog() -> list[dict]:
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     v1 = build_catalog()
-    assert len(v1) == 520, f"Expected 520, got {len(v1)}"
+    assert len(v1) == 600, f"Expected 600, got {len(v1)}"
 
     (DATA_DIR / "catalog_v1.json").write_text(json.dumps(v1, indent=2), encoding="utf-8")
 

@@ -53,40 +53,40 @@ def test_idempotent_rerun_and_delta_ingestion() -> None:
     embedder = CountingEmbedder()
     pipeline = DailyIngestionPipeline(store=store, embedder=embedder)
 
-    # 1. Initial load (520 products)
+    # 1. Initial load (600 products)
     r1 = pipeline.ingest_json_file(DATA_DIR / "catalog_v1.json")
-    assert r1.total_in_feed == 520
-    assert r1.inserted == 520
+    assert r1.total_in_feed == 600
+    assert r1.inserted == 600
     assert r1.updated == 0
     assert r1.unchanged == 0
     assert r1.deleted == 0
-    assert r1.embeddings_computed == 520
-    assert embedder.calls == 520
-    assert store.count_products() == 520
+    assert r1.embeddings_computed == 600
+    assert embedder.calls == 600
+    assert store.count_products() == 600
 
     # 2. Exact rerun -> 0 embeddings computed!
     r2 = pipeline.ingest_json_file(DATA_DIR / "catalog_v1.json")
     assert r2.inserted == 0
     assert r2.updated == 0
-    assert r2.unchanged == 520
+    assert r2.unchanged == 600
     assert r2.deleted == 0
     assert r2.embeddings_computed == 0
-    assert embedder.calls == 520  # No new embedding calls
+    assert embedder.calls == 600  # No new embedding calls
 
     # 3. Delta catalog v2:
     # - 10 updated (SKU-1011..SKU-1020)
     # - 10 new (SKU-2000..SKU-2009)
     # - 10 deleted (SKU-1001..SKU-1010)
-    # - 500 unchanged
+    # - 580 unchanged
     r3 = pipeline.ingest_json_file(DATA_DIR / "catalog_v2_delta.json")
-    assert r3.total_in_feed == 520
+    assert r3.total_in_feed == 600
     assert r3.inserted == 10
     assert r3.updated == 10
-    assert r3.unchanged == 500
+    assert r3.unchanged == 580
     assert r3.deleted == 10
     assert r3.embeddings_computed == 20
-    assert embedder.calls == 540
-    assert store.count_products() == 520
+    assert embedder.calls == 620
+    assert store.count_products() == 600
     assert store.get_product("SKU-1001") is None
     assert store.get_product("SKU-1010") is None
     assert store.get_product("SKU-2000") is not None

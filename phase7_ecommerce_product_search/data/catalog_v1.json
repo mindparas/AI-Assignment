@@ -11038,5 +11038,1745 @@
       "edition": "V4",
       "variant": 20
     }
+  },
+  {
+    "product_id": "SKU-1521",
+    "title": "PeakWear Classic Baseball Adjustable Cotton Cap (V1)",
+    "description": "PeakWear Classic Baseball V1: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "PeakWear",
+    "price": 22.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Classic Baseball",
+      "edition": "V1",
+      "variant": 1
+    }
+  },
+  {
+    "product_id": "SKU-1522",
+    "title": "UrbanThread Mesh Trucker Adjustable Cotton Cap (V1)",
+    "description": "UrbanThread Mesh Trucker V1: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 34.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Mesh Trucker",
+      "edition": "V1",
+      "variant": 2
+    }
+  },
+  {
+    "product_id": "SKU-1523",
+    "title": "StridePeak DryFit Running Adjustable Cotton Cap (V1)",
+    "description": "StridePeak DryFit Running V1: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "StridePeak",
+    "price": 47.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "DryFit Running",
+      "edition": "V1",
+      "variant": 3
+    }
+  },
+  {
+    "product_id": "SKU-1524",
+    "title": "SunShade Washed Dad Hat Adjustable Cotton Cap (V1)",
+    "description": "SunShade Washed Dad Hat V1: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "SunShade",
+    "price": 59.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Washed Dad Hat",
+      "edition": "V1",
+      "variant": 4
+    }
+  },
+  {
+    "product_id": "SKU-1525",
+    "title": "PeakWear Snapback Flat Adjustable Cotton Cap (V1)",
+    "description": "PeakWear Snapback Flat V1: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "PeakWear",
+    "price": 72.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Snapback Flat",
+      "edition": "V1",
+      "variant": 5
+    }
+  },
+  {
+    "product_id": "SKU-1526",
+    "title": "UrbanThread Classic Baseball Adjustable Cotton Cap (V2)",
+    "description": "UrbanThread Classic Baseball V2: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 27.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Classic Baseball",
+      "edition": "V2",
+      "variant": 6
+    }
+  },
+  {
+    "product_id": "SKU-1527",
+    "title": "StridePeak Mesh Trucker Adjustable Cotton Cap (V2)",
+    "description": "StridePeak Mesh Trucker V2: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "StridePeak",
+    "price": 39.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Mesh Trucker",
+      "edition": "V2",
+      "variant": 7
+    }
+  },
+  {
+    "product_id": "SKU-1528",
+    "title": "SunShade DryFit Running Adjustable Cotton Cap (V2)",
+    "description": "SunShade DryFit Running V2: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "SunShade",
+    "price": 52.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "DryFit Running",
+      "edition": "V2",
+      "variant": 8
+    }
+  },
+  {
+    "product_id": "SKU-1529",
+    "title": "PeakWear Washed Dad Hat Adjustable Cotton Cap (V2)",
+    "description": "PeakWear Washed Dad Hat V2: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "PeakWear",
+    "price": 64.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Washed Dad Hat",
+      "edition": "V2",
+      "variant": 9
+    }
+  },
+  {
+    "product_id": "SKU-1530",
+    "title": "UrbanThread Snapback Flat Adjustable Cotton Cap (V2)",
+    "description": "UrbanThread Snapback Flat V2: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 77.0,
+    "in_stock": false,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Snapback Flat",
+      "edition": "V2",
+      "variant": 10
+    }
+  },
+  {
+    "product_id": "SKU-1531",
+    "title": "StridePeak Classic Baseball Adjustable Cotton Cap (V3)",
+    "description": "StridePeak Classic Baseball V3: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "StridePeak",
+    "price": 32.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Classic Baseball",
+      "edition": "V3",
+      "variant": 11
+    }
+  },
+  {
+    "product_id": "SKU-1532",
+    "title": "SunShade Mesh Trucker Adjustable Cotton Cap (V3)",
+    "description": "SunShade Mesh Trucker V3: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "SunShade",
+    "price": 44.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Mesh Trucker",
+      "edition": "V3",
+      "variant": 12
+    }
+  },
+  {
+    "product_id": "SKU-1533",
+    "title": "PeakWear DryFit Running Adjustable Cotton Cap (V3)",
+    "description": "PeakWear DryFit Running V3: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "PeakWear",
+    "price": 57.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "DryFit Running",
+      "edition": "V3",
+      "variant": 13
+    }
+  },
+  {
+    "product_id": "SKU-1534",
+    "title": "UrbanThread Washed Dad Hat Adjustable Cotton Cap (V3)",
+    "description": "UrbanThread Washed Dad Hat V3: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 69.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Washed Dad Hat",
+      "edition": "V3",
+      "variant": 14
+    }
+  },
+  {
+    "product_id": "SKU-1535",
+    "title": "StridePeak Snapback Flat Adjustable Cotton Cap (V3)",
+    "description": "StridePeak Snapback Flat V3: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "StridePeak",
+    "price": 82.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Snapback Flat",
+      "edition": "V3",
+      "variant": 15
+    }
+  },
+  {
+    "product_id": "SKU-1536",
+    "title": "SunShade Classic Baseball Adjustable Cotton Cap (V4)",
+    "description": "SunShade Classic Baseball V4: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "SunShade",
+    "price": 37.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Classic Baseball",
+      "edition": "V4",
+      "variant": 16
+    }
+  },
+  {
+    "product_id": "SKU-1537",
+    "title": "PeakWear Mesh Trucker Adjustable Cotton Cap (V4)",
+    "description": "PeakWear Mesh Trucker V4: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "PeakWear",
+    "price": 49.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Mesh Trucker",
+      "edition": "V4",
+      "variant": 17
+    }
+  },
+  {
+    "product_id": "SKU-1538",
+    "title": "UrbanThread DryFit Running Adjustable Cotton Cap (V4)",
+    "description": "UrbanThread DryFit Running V4: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 62.0,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "DryFit Running",
+      "edition": "V4",
+      "variant": 18
+    }
+  },
+  {
+    "product_id": "SKU-1539",
+    "title": "StridePeak Washed Dad Hat Adjustable Cotton Cap (V4)",
+    "description": "StridePeak Washed Dad Hat V4: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "StridePeak",
+    "price": 74.5,
+    "in_stock": true,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Washed Dad Hat",
+      "edition": "V4",
+      "variant": 19
+    }
+  },
+  {
+    "product_id": "SKU-1540",
+    "title": "SunShade Snapback Flat Adjustable Cotton Cap (V4)",
+    "description": "SunShade Snapback Flat V4: Breathable cotton twill baseball cap and lightweight running cap with curved brim and adjustable strap.",
+    "category": "Apparel",
+    "brand": "SunShade",
+    "price": 87.0,
+    "in_stock": false,
+    "tags": [
+      "cap",
+      "hat",
+      "baseball-cap",
+      "running-cap",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Snapback Flat",
+      "edition": "V4",
+      "variant": 20
+    }
+  },
+  {
+    "product_id": "SKU-1541",
+    "title": "UrbanThread Slim Oxford Oxford Button-Down Shirt (V1)",
+    "description": "UrbanThread Slim Oxford V1: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 48.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim Oxford",
+      "edition": "V1",
+      "variant": 1
+    }
+  },
+  {
+    "product_id": "SKU-1542",
+    "title": "LoomCraft Linen Breeze Oxford Button-Down Shirt (V1)",
+    "description": "LoomCraft Linen Breeze V1: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "LoomCraft",
+    "price": 60.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Linen Breeze",
+      "edition": "V1",
+      "variant": 2
+    }
+  },
+  {
+    "product_id": "SKU-1543",
+    "title": "TailorFit Stretch Poplin Oxford Button-Down Shirt (V1)",
+    "description": "TailorFit Stretch Poplin V1: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 73.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Stretch Poplin",
+      "edition": "V1",
+      "variant": 3
+    }
+  },
+  {
+    "product_id": "SKU-1544",
+    "title": "NorthWeave Flannel Plaid Oxford Button-Down Shirt (V1)",
+    "description": "NorthWeave Flannel Plaid V1: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 85.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Flannel Plaid",
+      "edition": "V1",
+      "variant": 4
+    }
+  },
+  {
+    "product_id": "SKU-1545",
+    "title": "UrbanThread Chambray Work Oxford Button-Down Shirt (V1)",
+    "description": "UrbanThread Chambray Work V1: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 98.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Chambray Work",
+      "edition": "V1",
+      "variant": 5
+    }
+  },
+  {
+    "product_id": "SKU-1546",
+    "title": "LoomCraft Slim Oxford Oxford Button-Down Shirt (V2)",
+    "description": "LoomCraft Slim Oxford V2: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "LoomCraft",
+    "price": 53.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim Oxford",
+      "edition": "V2",
+      "variant": 6
+    }
+  },
+  {
+    "product_id": "SKU-1547",
+    "title": "TailorFit Linen Breeze Oxford Button-Down Shirt (V2)",
+    "description": "TailorFit Linen Breeze V2: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 65.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Linen Breeze",
+      "edition": "V2",
+      "variant": 7
+    }
+  },
+  {
+    "product_id": "SKU-1548",
+    "title": "NorthWeave Stretch Poplin Oxford Button-Down Shirt (V2)",
+    "description": "NorthWeave Stretch Poplin V2: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 78.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Stretch Poplin",
+      "edition": "V2",
+      "variant": 8
+    }
+  },
+  {
+    "product_id": "SKU-1549",
+    "title": "UrbanThread Flannel Plaid Oxford Button-Down Shirt (V2)",
+    "description": "UrbanThread Flannel Plaid V2: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 90.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Flannel Plaid",
+      "edition": "V2",
+      "variant": 9
+    }
+  },
+  {
+    "product_id": "SKU-1550",
+    "title": "LoomCraft Chambray Work Oxford Button-Down Shirt (V2)",
+    "description": "LoomCraft Chambray Work V2: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "LoomCraft",
+    "price": 103.0,
+    "in_stock": false,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Chambray Work",
+      "edition": "V2",
+      "variant": 10
+    }
+  },
+  {
+    "product_id": "SKU-1551",
+    "title": "TailorFit Slim Oxford Oxford Button-Down Shirt (V3)",
+    "description": "TailorFit Slim Oxford V3: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 58.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim Oxford",
+      "edition": "V3",
+      "variant": 11
+    }
+  },
+  {
+    "product_id": "SKU-1552",
+    "title": "NorthWeave Linen Breeze Oxford Button-Down Shirt (V3)",
+    "description": "NorthWeave Linen Breeze V3: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 70.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Linen Breeze",
+      "edition": "V3",
+      "variant": 12
+    }
+  },
+  {
+    "product_id": "SKU-1553",
+    "title": "UrbanThread Stretch Poplin Oxford Button-Down Shirt (V3)",
+    "description": "UrbanThread Stretch Poplin V3: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 83.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Stretch Poplin",
+      "edition": "V3",
+      "variant": 13
+    }
+  },
+  {
+    "product_id": "SKU-1554",
+    "title": "LoomCraft Flannel Plaid Oxford Button-Down Shirt (V3)",
+    "description": "LoomCraft Flannel Plaid V3: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "LoomCraft",
+    "price": 95.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Flannel Plaid",
+      "edition": "V3",
+      "variant": 14
+    }
+  },
+  {
+    "product_id": "SKU-1555",
+    "title": "TailorFit Chambray Work Oxford Button-Down Shirt (V3)",
+    "description": "TailorFit Chambray Work V3: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 108.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Chambray Work",
+      "edition": "V3",
+      "variant": 15
+    }
+  },
+  {
+    "product_id": "SKU-1556",
+    "title": "NorthWeave Slim Oxford Oxford Button-Down Shirt (V4)",
+    "description": "NorthWeave Slim Oxford V4: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 63.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim Oxford",
+      "edition": "V4",
+      "variant": 16
+    }
+  },
+  {
+    "product_id": "SKU-1557",
+    "title": "UrbanThread Linen Breeze Oxford Button-Down Shirt (V4)",
+    "description": "UrbanThread Linen Breeze V4: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 75.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Linen Breeze",
+      "edition": "V4",
+      "variant": 17
+    }
+  },
+  {
+    "product_id": "SKU-1558",
+    "title": "LoomCraft Stretch Poplin Oxford Button-Down Shirt (V4)",
+    "description": "LoomCraft Stretch Poplin V4: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "LoomCraft",
+    "price": 88.0,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Stretch Poplin",
+      "edition": "V4",
+      "variant": 18
+    }
+  },
+  {
+    "product_id": "SKU-1559",
+    "title": "TailorFit Flannel Plaid Oxford Button-Down Shirt (V4)",
+    "description": "TailorFit Flannel Plaid V4: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 100.5,
+    "in_stock": true,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Flannel Plaid",
+      "edition": "V4",
+      "variant": 19
+    }
+  },
+  {
+    "product_id": "SKU-1560",
+    "title": "NorthWeave Chambray Work Oxford Button-Down Shirt (V4)",
+    "description": "NorthWeave Chambray Work V4: Crisp breathable cotton Oxford button-down casual and formal shirt with tailored fit and wrinkle-resistant finish.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 113.0,
+    "in_stock": false,
+    "tags": [
+      "shirt",
+      "button-down",
+      "oxford",
+      "formal",
+      "casual",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Chambray Work",
+      "edition": "V4",
+      "variant": 20
+    }
+  },
+  {
+    "product_id": "SKU-1561",
+    "title": "UrbanThread Crewneck Classic Combed Cotton T-Shirt (V1)",
+    "description": "UrbanThread Crewneck Classic V1: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 19.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Crewneck Classic",
+      "edition": "V1",
+      "variant": 1
+    }
+  },
+  {
+    "product_id": "SKU-1562",
+    "title": "PureTee V-Neck Slim Combed Cotton T-Shirt (V1)",
+    "description": "PureTee V-Neck Slim V1: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "PureTee",
+    "price": 31.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "V-Neck Slim",
+      "edition": "V1",
+      "variant": 2
+    }
+  },
+  {
+    "product_id": "SKU-1563",
+    "title": "BasicCraft Heavyweight Tee Combed Cotton T-Shirt (V1)",
+    "description": "BasicCraft Heavyweight Tee V1: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "BasicCraft",
+    "price": 44.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Heavyweight Tee",
+      "edition": "V1",
+      "variant": 3
+    }
+  },
+  {
+    "product_id": "SKU-1564",
+    "title": "NorthWeave Moisture-Wick Combed Cotton T-Shirt (V1)",
+    "description": "NorthWeave Moisture-Wick V1: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 56.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Moisture-Wick",
+      "edition": "V1",
+      "variant": 4
+    }
+  },
+  {
+    "product_id": "SKU-1565",
+    "title": "UrbanThread Long-Sleeve Tee Combed Cotton T-Shirt (V1)",
+    "description": "UrbanThread Long-Sleeve Tee V1: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 69.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Long-Sleeve Tee",
+      "edition": "V1",
+      "variant": 5
+    }
+  },
+  {
+    "product_id": "SKU-1566",
+    "title": "PureTee Crewneck Classic Combed Cotton T-Shirt (V2)",
+    "description": "PureTee Crewneck Classic V2: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "PureTee",
+    "price": 24.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Crewneck Classic",
+      "edition": "V2",
+      "variant": 6
+    }
+  },
+  {
+    "product_id": "SKU-1567",
+    "title": "BasicCraft V-Neck Slim Combed Cotton T-Shirt (V2)",
+    "description": "BasicCraft V-Neck Slim V2: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "BasicCraft",
+    "price": 36.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "V-Neck Slim",
+      "edition": "V2",
+      "variant": 7
+    }
+  },
+  {
+    "product_id": "SKU-1568",
+    "title": "NorthWeave Heavyweight Tee Combed Cotton T-Shirt (V2)",
+    "description": "NorthWeave Heavyweight Tee V2: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 49.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Heavyweight Tee",
+      "edition": "V2",
+      "variant": 8
+    }
+  },
+  {
+    "product_id": "SKU-1569",
+    "title": "UrbanThread Moisture-Wick Combed Cotton T-Shirt (V2)",
+    "description": "UrbanThread Moisture-Wick V2: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 61.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Moisture-Wick",
+      "edition": "V2",
+      "variant": 9
+    }
+  },
+  {
+    "product_id": "SKU-1570",
+    "title": "PureTee Long-Sleeve Tee Combed Cotton T-Shirt (V2)",
+    "description": "PureTee Long-Sleeve Tee V2: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "PureTee",
+    "price": 74.0,
+    "in_stock": false,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Long-Sleeve Tee",
+      "edition": "V2",
+      "variant": 10
+    }
+  },
+  {
+    "product_id": "SKU-1571",
+    "title": "BasicCraft Crewneck Classic Combed Cotton T-Shirt (V3)",
+    "description": "BasicCraft Crewneck Classic V3: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "BasicCraft",
+    "price": 29.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Crewneck Classic",
+      "edition": "V3",
+      "variant": 11
+    }
+  },
+  {
+    "product_id": "SKU-1572",
+    "title": "NorthWeave V-Neck Slim Combed Cotton T-Shirt (V3)",
+    "description": "NorthWeave V-Neck Slim V3: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 41.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "V-Neck Slim",
+      "edition": "V3",
+      "variant": 12
+    }
+  },
+  {
+    "product_id": "SKU-1573",
+    "title": "UrbanThread Heavyweight Tee Combed Cotton T-Shirt (V3)",
+    "description": "UrbanThread Heavyweight Tee V3: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 54.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Heavyweight Tee",
+      "edition": "V3",
+      "variant": 13
+    }
+  },
+  {
+    "product_id": "SKU-1574",
+    "title": "PureTee Moisture-Wick Combed Cotton T-Shirt (V3)",
+    "description": "PureTee Moisture-Wick V3: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "PureTee",
+    "price": 66.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Moisture-Wick",
+      "edition": "V3",
+      "variant": 14
+    }
+  },
+  {
+    "product_id": "SKU-1575",
+    "title": "BasicCraft Long-Sleeve Tee Combed Cotton T-Shirt (V3)",
+    "description": "BasicCraft Long-Sleeve Tee V3: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "BasicCraft",
+    "price": 79.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Long-Sleeve Tee",
+      "edition": "V3",
+      "variant": 15
+    }
+  },
+  {
+    "product_id": "SKU-1576",
+    "title": "NorthWeave Crewneck Classic Combed Cotton T-Shirt (V4)",
+    "description": "NorthWeave Crewneck Classic V4: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 34.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Crewneck Classic",
+      "edition": "V4",
+      "variant": 16
+    }
+  },
+  {
+    "product_id": "SKU-1577",
+    "title": "UrbanThread V-Neck Slim Combed Cotton T-Shirt (V4)",
+    "description": "UrbanThread V-Neck Slim V4: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 46.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "V-Neck Slim",
+      "edition": "V4",
+      "variant": 17
+    }
+  },
+  {
+    "product_id": "SKU-1578",
+    "title": "PureTee Heavyweight Tee Combed Cotton T-Shirt (V4)",
+    "description": "PureTee Heavyweight Tee V4: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "PureTee",
+    "price": 59.0,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Heavyweight Tee",
+      "edition": "V4",
+      "variant": 18
+    }
+  },
+  {
+    "product_id": "SKU-1579",
+    "title": "BasicCraft Moisture-Wick Combed Cotton T-Shirt (V4)",
+    "description": "BasicCraft Moisture-Wick V4: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "BasicCraft",
+    "price": 71.5,
+    "in_stock": true,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Moisture-Wick",
+      "edition": "V4",
+      "variant": 19
+    }
+  },
+  {
+    "product_id": "SKU-1580",
+    "title": "NorthWeave Long-Sleeve Tee Combed Cotton T-Shirt (V4)",
+    "description": "NorthWeave Long-Sleeve Tee V4: Soft 100% combed ring-spun cotton crewneck t-shirt with pre-shrunk jersey knit for everyday casual wear.",
+    "category": "Apparel",
+    "brand": "NorthWeave",
+    "price": 84.0,
+    "in_stock": false,
+    "tags": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "cotton",
+      "crewneck",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Long-Sleeve Tee",
+      "edition": "V4",
+      "variant": 20
+    }
+  },
+  {
+    "product_id": "SKU-1581",
+    "title": "DenimForge Slim-Fit Indigo Men's Stretch Denim Jeans (V1)",
+    "description": "DenimForge Slim-Fit Indigo V1: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "DenimForge",
+    "price": 59.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim-Fit Indigo",
+      "edition": "V1",
+      "variant": 1
+    }
+  },
+  {
+    "product_id": "SKU-1582",
+    "title": "UrbanThread Straight-Leg Dark Men's Stretch Denim Jeans (V1)",
+    "description": "UrbanThread Straight-Leg Dark V1: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 71.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Straight-Leg Dark",
+      "edition": "V1",
+      "variant": 2
+    }
+  },
+  {
+    "product_id": "SKU-1583",
+    "title": "RuggedWear Athletic Taper Men's Stretch Denim Jeans (V1)",
+    "description": "RuggedWear Athletic Taper V1: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "RuggedWear",
+    "price": 84.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Athletic Taper",
+      "edition": "V1",
+      "variant": 3
+    }
+  },
+  {
+    "product_id": "SKU-1584",
+    "title": "TailorFit Relaxed Vintage Men's Stretch Denim Jeans (V1)",
+    "description": "TailorFit Relaxed Vintage V1: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 96.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Relaxed Vintage",
+      "edition": "V1",
+      "variant": 4
+    }
+  },
+  {
+    "product_id": "SKU-1585",
+    "title": "DenimForge Black Selvedge Men's Stretch Denim Jeans (V1)",
+    "description": "DenimForge Black Selvedge V1: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "DenimForge",
+    "price": 109.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Black Selvedge",
+      "edition": "V1",
+      "variant": 5
+    }
+  },
+  {
+    "product_id": "SKU-1586",
+    "title": "UrbanThread Slim-Fit Indigo Men's Stretch Denim Jeans (V2)",
+    "description": "UrbanThread Slim-Fit Indigo V2: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 64.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim-Fit Indigo",
+      "edition": "V2",
+      "variant": 6
+    }
+  },
+  {
+    "product_id": "SKU-1587",
+    "title": "RuggedWear Straight-Leg Dark Men's Stretch Denim Jeans (V2)",
+    "description": "RuggedWear Straight-Leg Dark V2: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "RuggedWear",
+    "price": 76.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Straight-Leg Dark",
+      "edition": "V2",
+      "variant": 7
+    }
+  },
+  {
+    "product_id": "SKU-1588",
+    "title": "TailorFit Athletic Taper Men's Stretch Denim Jeans (V2)",
+    "description": "TailorFit Athletic Taper V2: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 89.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Athletic Taper",
+      "edition": "V2",
+      "variant": 8
+    }
+  },
+  {
+    "product_id": "SKU-1589",
+    "title": "DenimForge Relaxed Vintage Men's Stretch Denim Jeans (V2)",
+    "description": "DenimForge Relaxed Vintage V2: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "DenimForge",
+    "price": 101.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Relaxed Vintage",
+      "edition": "V2",
+      "variant": 9
+    }
+  },
+  {
+    "product_id": "SKU-1590",
+    "title": "UrbanThread Black Selvedge Men's Stretch Denim Jeans (V2)",
+    "description": "UrbanThread Black Selvedge V2: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 114.0,
+    "in_stock": false,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Black Selvedge",
+      "edition": "V2",
+      "variant": 10
+    }
+  },
+  {
+    "product_id": "SKU-1591",
+    "title": "RuggedWear Slim-Fit Indigo Men's Stretch Denim Jeans (V3)",
+    "description": "RuggedWear Slim-Fit Indigo V3: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "RuggedWear",
+    "price": 69.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim-Fit Indigo",
+      "edition": "V3",
+      "variant": 11
+    }
+  },
+  {
+    "product_id": "SKU-1592",
+    "title": "TailorFit Straight-Leg Dark Men's Stretch Denim Jeans (V3)",
+    "description": "TailorFit Straight-Leg Dark V3: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 81.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Straight-Leg Dark",
+      "edition": "V3",
+      "variant": 12
+    }
+  },
+  {
+    "product_id": "SKU-1593",
+    "title": "DenimForge Athletic Taper Men's Stretch Denim Jeans (V3)",
+    "description": "DenimForge Athletic Taper V3: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "DenimForge",
+    "price": 94.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Athletic Taper",
+      "edition": "V3",
+      "variant": 13
+    }
+  },
+  {
+    "product_id": "SKU-1594",
+    "title": "UrbanThread Relaxed Vintage Men's Stretch Denim Jeans (V3)",
+    "description": "UrbanThread Relaxed Vintage V3: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 106.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Relaxed Vintage",
+      "edition": "V3",
+      "variant": 14
+    }
+  },
+  {
+    "product_id": "SKU-1595",
+    "title": "RuggedWear Black Selvedge Men's Stretch Denim Jeans (V3)",
+    "description": "RuggedWear Black Selvedge V3: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "RuggedWear",
+    "price": 119.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Black Selvedge",
+      "edition": "V3",
+      "variant": 15
+    }
+  },
+  {
+    "product_id": "SKU-1596",
+    "title": "TailorFit Slim-Fit Indigo Men's Stretch Denim Jeans (V4)",
+    "description": "TailorFit Slim-Fit Indigo V4: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 74.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Slim-Fit Indigo",
+      "edition": "V4",
+      "variant": 16
+    }
+  },
+  {
+    "product_id": "SKU-1597",
+    "title": "DenimForge Straight-Leg Dark Men's Stretch Denim Jeans (V4)",
+    "description": "DenimForge Straight-Leg Dark V4: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "DenimForge",
+    "price": 86.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Straight-Leg Dark",
+      "edition": "V4",
+      "variant": 17
+    }
+  },
+  {
+    "product_id": "SKU-1598",
+    "title": "UrbanThread Athletic Taper Men's Stretch Denim Jeans (V4)",
+    "description": "UrbanThread Athletic Taper V4: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "UrbanThread",
+    "price": 99.0,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Athletic Taper",
+      "edition": "V4",
+      "variant": 18
+    }
+  },
+  {
+    "product_id": "SKU-1599",
+    "title": "RuggedWear Relaxed Vintage Men's Stretch Denim Jeans (V4)",
+    "description": "RuggedWear Relaxed Vintage V4: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "RuggedWear",
+    "price": 111.5,
+    "in_stock": true,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Relaxed Vintage",
+      "edition": "V4",
+      "variant": 19
+    }
+  },
+  {
+    "product_id": "SKU-1600",
+    "title": "TailorFit Black Selvedge Men's Stretch Denim Jeans (V4)",
+    "description": "TailorFit Black Selvedge V4: Durable men's stretch cotton denim jeans with 5-pocket styling, reinforced stitching, and all-day comfort.",
+    "category": "Apparel",
+    "brand": "TailorFit",
+    "price": 124.0,
+    "in_stock": false,
+    "tags": [
+      "jeans",
+      "denim",
+      "men",
+      "pants",
+      "trousers",
+      "apparel"
+    ],
+    "attributes": {
+      "model": "Black Selvedge",
+      "edition": "V4",
+      "variant": 20
+    }
   }
 ]
