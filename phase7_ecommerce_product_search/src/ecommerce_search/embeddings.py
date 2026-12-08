@@ -33,8 +33,15 @@ class EmbeddingProvider(Protocol):
     dimension: int
 
     def embed_text(self, text: str) -> list[float]:
-        """Embed a single text string into a normalized float vector."""
+        """Embed a single document text string into a normalized float vector."""
         ...
+
+    def embed_query(self, query: str) -> list[float]:
+        """Embed a search query (optionally with an asymmetric retrieval instruction)."""
+        ...
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_text(query)
 
     def embed_batch(self, texts: list[str]) -> list[list[float]]:
         """Embed a batch of texts."""
@@ -90,6 +97,9 @@ class DeterministicEmbedder:
         if norm > 0:
             vec /= norm
         return vec.tolist()
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_text(query)
 
     def embed_batch(self, texts: list[str]) -> list[list[float]]:
         return [self.embed_text(t) for t in texts]
@@ -147,6 +157,14 @@ class OllamaEmbedder:
         return self._normalize(resp.json()["embeddings"][0])
 
 
+    def embed_query(self, query: str) -> list[float]:
+        instructed = (
+            "Instruct: Given an e-commerce product search query, retrieve relevant products.\n"
+            f"Query: {query}"
+        )
+        return self.embed_text(instructed)
+
+
 class OpenAIEmbedder:
     """Hosted OpenAI embeddings provider."""
 
@@ -156,6 +174,9 @@ class OpenAIEmbedder:
         self.api_key = api_key
         self.model = model
         self.dimension = dimension
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_text(query)
 
     def embed_batch(self, texts: list[str]) -> list[list[float]]:
         if not texts:
@@ -172,6 +193,9 @@ class OpenAIEmbedder:
 
     def embed_text(self, text: str) -> list[float]:
         return self.embed_batch([text])[0]
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_text(query)
 
 
 def build_embedder(settings: Settings) -> EmbeddingProvider:

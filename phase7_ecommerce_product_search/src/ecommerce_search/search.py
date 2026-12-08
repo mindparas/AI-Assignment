@@ -40,7 +40,7 @@ class ProductSearchEngine:
         filters: SearchFilters | None = None,
     ) -> list[SearchResult]:
         """Search products by dense embedding cosine similarity, keeping only relevant hits."""
-        q_emb = self.embedder.embed_text(query)
+        q_emb = self.embedder.embed_query(query)
         raw = self.store.semantic_search(q_emb, top_k=max(top_k * 3, 25), filters=filters)
         return self._filter_semantic_relevance(raw)[:top_k]
 
