@@ -127,7 +127,12 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             return {"ok": False, "question": question, "error": generated.error,
                     "sql": "", "rows": [], "columns": [], "source": generator.name}
         raw_answer = generated.answer.strip()
-        if raw_answer.upper().startswith("NOT_DB_QUERY"):
+        domain_terms = (
+            "customer", "product", "order", "ticket", "sale", "revenue",
+            "stock", "price", "city", "segment", "status", "email",
+        )
+        has_domain_term = any(term in question.lower() for term in domain_terms)
+        if raw_answer.upper().startswith("NOT_DB_QUERY") and not has_domain_term:
             return {
                 "ok": False,
                 "question": question,
@@ -140,6 +145,8 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
                     "Please ask about customers, products, orders, or support tickets."
                 ),
             }
+        if raw_answer.upper().startswith("NOT_DB_QUERY") and has_domain_term:
+            raw_answer = ""
         sql = _clean_model_sql(raw_answer)
         source = generator.name
     if not sql:
