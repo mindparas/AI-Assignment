@@ -35,8 +35,10 @@ with tab_sql:
     sql_provider_options = [k for k in available if k != "extractive_baseline"] + ["rule-based"]
     sql_default_idx = sql_provider_options.index("ollama") if "ollama" in sql_provider_options else 0
     sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, index=sql_default_idx, key="sql_provider")
-    sql_question = st.text_input("Your database question", placeholder="Show all customers in Ahmedabad", key="sql_question")
-    if st.button("Run database query", type="primary", key="sql_run") and sql_question.strip():
+    with st.form("sql_chat_form", clear_on_submit=False):
+        sql_question = st.text_input("Your database question", placeholder="Show all customers in Ahmedabad", key="sql_question")
+        sql_submitted = st.form_submit_button("Run database query", type="primary")
+    if sql_submitted and sql_question.strip():
         generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
         result = ask_database(sql_question, DB_PATH, generator=generator)
         if result["ok"]:
@@ -96,8 +98,10 @@ with tab_rag:
     rag_provider_name = st.selectbox("Answer generation", rag_provider_options,
                                      index=rag_default_idx,
                                      format_func=lambda key: provider_labels[key], key="rag_provider")
-    rag_question = st.text_input("Ask a policy or product question", placeholder="How many annual leave days do employees get?", key="rag_question")
-    if st.button("Ask documentation", type="primary", key="rag_run") and rag_question.strip():
+    with st.form("rag_chat_form", clear_on_submit=False):
+        rag_question = st.text_input("Ask a policy or product question", placeholder="How many annual leave days do employees get?", key="rag_question")
+        rag_submitted = st.form_submit_button("Ask documentation", type="primary")
+    if rag_submitted and rag_question.strip():
         bot = DocumentationChatbot(DOCS_DIR, generator=available[rag_provider_name], embedding_mode=embedding_mode)
         response = bot.ask(rag_question)
         st.markdown("**Answer**")
