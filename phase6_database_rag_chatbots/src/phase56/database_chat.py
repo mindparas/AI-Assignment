@@ -209,7 +209,8 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
     if generator is not None and generator.name != "extractive_baseline":
         prompt = (
             "Convert this natural-language question into exactly one SQLite SELECT statement. "
-            "Always select the actual table columns (use SELECT * or named columns; NEVER use SELECT 1 or SELECT EXISTS). "
+            "When the user asks to count, total, sum, or average, use SQL aggregates such as SELECT COUNT(*) AS total_count, SUM(...), or AVG(...). "
+            "Otherwise select the actual table columns (use SELECT * or named columns; NEVER use SELECT 1 or SELECT EXISTS). "
             "Use case-insensitive matching (LIKE or LOWER) for names and text values, and fix obvious spelling typos in city/status names "
             "(known cities: Ahmedabad, Surat, Mumbai, Pune, Delhi; order statuses: delivered, pending, cancelled, shipped; "
             "ticket statuses: open, closed, in_progress; segments: Gold, Silver, Bronze). "
@@ -234,7 +235,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             "customer", "product", "order", "ticket", "sale", "revenue",
             "stock", "price", "city", "segment", "status", "email",
         )
-        has_domain_term = any(term in question.lower() for term in domain_terms)
+        has_domain_term = any(term in normalized_question.lower() for term in domain_terms)
         if raw_answer.upper().startswith("NOT_DB_QUERY") and not has_domain_term:
             return {
                 "ok": False,
