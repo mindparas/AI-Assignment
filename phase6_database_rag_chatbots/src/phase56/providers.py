@@ -67,6 +67,7 @@ class OpenAICompatibleGenerator:
             "If the user asks to count, list, or summarize items (such as leave allowances or limits), "
             "extract every relevant number and category from the context, list each item clearly "
             "(noting which are annual quotas and which are event-based or statutory), and compute totals for the items that can be summed. "
+            "Treat closely related terms as equivalent when supported by the context (e.g., WiFi = broadband internet, stipend = allowance or reimbursement). "
             "Never say 'I don't know' when the context contains relevant facts about the topic; share the exact facts present in the context. "
             "Only if the context truly has no information related to the question at all, say: I don't know based on the provided context. "
             "Be concise and include source filenames in square brackets when shown in the context."

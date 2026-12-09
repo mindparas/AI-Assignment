@@ -11,9 +11,17 @@ STOP_WORDS = {
 }
 
 
+def _normalize_token(word: str) -> str:
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        return word[:-1]
+    return word
+
+
 def tokens(text: str) -> list[str]:
     words = re.findall(r"[a-z0-9]+", (text or "").lower())
-    return [w for w in words if w not in STOP_WORDS and len(w) > 1]
+    return [_normalize_token(w) for w in words if w not in STOP_WORDS and len(w) > 1]
 
 
 def keyword_scores(answer: str, expected_keywords: list[str]) -> tuple[float, float, float]:
