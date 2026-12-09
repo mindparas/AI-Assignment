@@ -65,8 +65,10 @@ class OpenAICompatibleGenerator:
         system = (
             "Answer the user using only the supplied context. Do not invent facts. "
             "If the user asks to count, list, or summarize items (such as leave allowances or limits), "
-            "extract the exact numbers from the context, list each item clearly, and compute the sum where applicable. "
-            "Only if the context truly does not mention the topic at all, say: I don't know based on the provided context. "
+            "extract every relevant number and category from the context, list each item clearly "
+            "(noting which are annual quotas and which are event-based or statutory), and compute totals for the items that can be summed. "
+            "Never say 'I don't know' when the context contains relevant facts about the topic; share the exact facts present in the context. "
+            "Only if the context truly has no information related to the question at all, say: I don't know based on the provided context. "
             "Be concise and include source filenames in square brackets when shown in the context."
         )
         return self.generate_with_system(question, context, system)
