@@ -9,7 +9,7 @@ from .text_utils import tokens
 
 class DocumentationChatbot:
     def __init__(self, docs_dir: Path, generator: TextGenerator | None = None,
-                 top_k: int = 3, min_relevance: float = 0.035, embedding_mode: str = "tfidf"):
+                 top_k: int = 5, min_relevance: float = 0.035, embedding_mode: str = "tfidf"):
         self.docs_dir = docs_dir
         self.generator = generator or ExtractiveBaseline()
         self.top_k = top_k
@@ -29,7 +29,7 @@ class DocumentationChatbot:
                 if score >= self.min_relevance and len(query_terms & set(tokens(chunk.text))) >= min_matches
             ]
         else:
-            semantic_min = max(self.min_relevance, 0.45)
+            semantic_min = max(self.min_relevance, 0.36)
             useful = [(chunk, score) for chunk, score in matches if score >= semantic_min]
         if not useful:
             return {
