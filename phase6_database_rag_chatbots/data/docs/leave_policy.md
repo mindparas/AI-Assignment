@@ -45,3 +45,24 @@ An employee who wants to cancel approved leave must update the HR portal and obt
 
 ## 11. Leave Balance and Unpaid Leave (LWP)
 Employees can view their current leave balance and request history in the HR portal under **My Profile → Leave**. Taking leave without sufficient balance or without prior approval may be marked as **Leave Without Pay (LWP)** and result in a proportional salary deduction. Three consecutive working days of unnotified absence triggers an HR absconding review.
+
+## 12. Sabbatical, Study Leave, and Volunteering Leave
+- **Long-Service Sabbatical**: Employees who complete **5 continuous years** of full-time service may apply for an unpaid or partially paid sabbatical of 4 to 8 weeks with Business Unit Head and HR Director approval, requested at least 60 calendar days in advance.
+- **Exam & Study Leave**: Employees enrolled in approved part-time degree or certification programs may request up to **3 paid study/exam days** per calendar year upon submitting the official examination timetable.
+- **CSR Volunteering Leave**: Full-time employees receive **2 paid volunteering days** per calendar year to participate in company-sponsored community, environmental, or educational initiatives.
+
+## 13. Compensatory Off (Comp-Off) Policy
+- **Eligibility**: Non-exempt engineering, SRE, and support staff who are explicitly scheduled by their manager to work on a **company-declared public holiday** or a **full weekend** (at least 4 continuous hours for production deployments or P1 incident recovery) are eligible for a Compensatory Off.
+- **Claim & Expiry**: Comp-off requests must be logged in the HR portal within 7 calendar days of the worked holiday/weekend and approved by the reporting manager. Approved comp-off days must be availed within **60 calendar days** of accrual; unused comp-offs expire automatically and cannot be encashed.
+
+## 14. Notice Period and Separation Leave Rules
+- **During Resignation Notice**: Planned annual leave is generally discouraged during an employee's resignation notice period to ensure complete knowledge transfer and handover. Any leave taken during the notice period extends the last working day by the corresponding number of days unless waived in writing by the VP and HR.
+- **Leave Encashment at Separation**: Only accrued, unused **Annual Leave** (capped at 30 days) is encashed in the Full & Final (F&F) settlement based on the employee's last drawn basic salary. Sick leave, comp-offs, and floating holidays are never encashed.
+
+## 15. Manager Guidelines & Team Coverage Rules
+Reporting managers must ensure adequate operational coverage before approving overlapping leave requests within the same squad. During peak release windows or annual audit freezes, managers may request employees to reschedule non-urgent planned vacations with at least 10 working days' notice. However, sick leave, bereavement leave, and statutory parental leave must never be denied or delayed.
+
+## 16. Worked Leave Scenarios
+- **Scenario A (Mid-Year Joiner)**: An employee joins on July 1. Over the remaining 6 months (July–December), they accrue 6 × 1.5 = **9 days** of annual leave and receive a pro-rated quota of **3 paid sick days**.
+- **Scenario B (Year-End Carry Forward)**: On December 31, an employee has **8 unused annual leave days** and **2 unused sick days**. A maximum of **5 annual leave days** carry forward to January 1 (and must be used by **31 March**). The remaining 3 annual days and 2 sick days lapse.
+- **Scenario C (Weekend Inside Approved Leave)**: An employee takes approved annual leave from Thursday through Tuesday (6 calendar days total, where Saturday and Sunday are weekly offs). Only **4 days** (Thursday, Friday, Monday, Tuesday) are deducted from their annual leave balance.

@@ -44,3 +44,29 @@ Access is granted according to job responsibility and **least privilege**. Produ
 
 ## 10. Data Retention and Legal Holds
 Business records must be retained according to the approved corporate records schedule (minimum 7 years for financial and tax ledgers). Employees must not independently delete legal, finance, audit logs, or customer records subject to an active legal retention hold.
+
+## 11. Software Development, Git, and Secret Management
+- **No Secrets in Source Code**: API keys, database passwords, OAuth client secrets, private SSH keys, and `.env` files containing real credentials must **never** be committed to Git repositories. Always use `.env.example` templates with blank placeholders.
+- **Dependency & Container Hygiene**: Third-party libraries must be vetted for known CVEs before production deployment. Docker images should run as non-root users with minimal base layers.
+- **Code Review & Branch Protection**: Production (`main`) branches require at least one peer code review, passing automated tests, and secret-scanning checks before merging.
+
+## 12. Third-Party Vendor and Cloud Security
+- **Vendor Assessment**: Any SaaS vendor or external API processing Internal, Confidential, or Restricted company data must complete an IT Security Vendor Risk Assessment (VRA) and sign a Data Processing Agreement (DPA) prior to procurement.
+- **Cloud IAM**: Cloud accounts (AWS, GCP, Azure) must enforce MFA on all console logins, disable root access keys, and scope IAM roles strictly to required resources.
+
+## 13. Physical Office and Clean-Desk Standards
+- **Badge Access**: Employees must wear company ID badges visibly inside office premises and must never tailgate or hold secure doors open for unbadged visitors. All visitors must sign in at reception and be escorted at all times.
+- **Clean Desk Policy**: Printed Confidential documents, notebooks with sensitive architecture diagrams, and removable USB drives must be locked in pedestals at the end of each workday. Whiteboards containing sensitive data must be erased after meetings.
+- **Removable Media**: Unencrypted USB flash drives and external personal hard drives are blocked by endpoint policy on company laptops unless an explicit business exception is granted by IT Security.
+
+## 14. Security Awareness Training and Phishing Simulations
+All employees must complete mandatory **Annual Information Security & Privacy Training** within 30 days of joining and annually thereafter. IT Security conducts periodic simulated phishing exercises; employees who click simulated phishing links are enrolled in a brief refresher module to reinforce safe email verification habits.
+
+## 15. Incident Response Escalation Matrix
+
+| Incident Type | First Contact | Notification SLA | Immediate Employee Action |
+|---|---|---|---|
+| Lost or Stolen Laptop/Phone | IT Help Desk + `security@example.com` | **Within 1 hour** | Do not wait; IT triggers remote wipe & token revocation |
+| Suspected Phishing / Malware | Report Phishing button + IT Security | **Immediate** | Disconnect from Wi-Fi, do not forward attachment |
+| Accidental External Data Share | Manager + IT Security | **Within 1 hour** | Revoke public link immediately; preserve audit details |
+| Leaked API Key / Credential | IT Security + DevOps On-Call | **Within 15 minutes** | Rotate/revoke key immediately; scrub Git history if needed |

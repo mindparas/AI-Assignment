@@ -38,3 +38,29 @@ Working from another country requires **prior written approval** from HR, Legal/
 
 ## 10. Compliance and Policy Abuse
 Repeated unavailability during core hours, unapproved out-of-state/international travel, or failure to maintain VPN/device security may result in revocation of remote-work privileges and disciplinary action under the Employee Code of Conduct.
+
+## 11. Ergonomic Home-Office Checklist and Safety Standards
+Employees working remotely are expected to maintain a safe, ergonomically sound workstation to prevent musculoskeletal strain:
+- **Chair & Desk**: Sit in a supportive chair with lower-back lumbar support, feet flat on the floor, and elbows bent at roughly 90 degrees when typing.
+- **Monitor Height**: Position the top edge of the laptop or external display at or slightly below eye level using a riser stand to avoid neck flexion.
+- **Lighting & Electrical Safety**: Ensure adequate ambient lighting without screen glare, use surge-protected power strips, and keep cables clear of walkways.
+- **Breaks**: Take a 5-minute stretch and eye-rest break every 60 minutes of continuous screen work.
+
+## 12. Role-Based Hybrid Matrix
+
+| Role / Department | Standard Remote Allowance | Mandatory Office Days | Exceptions |
+|---|---|---|---|
+| Software Engineering & Data/AI | Up to 2 days/week | 3 days/week (Tue–Thu core) | Sprint release war-rooms |
+| Product & Design | Up to 2 days/week | 3 days/week | User research / design sprints |
+| Customer Support & SRE | Up to 2 days/week (rotational) | 3 days/week | On-call P1 shifts may be remote |
+| Hardware Lab / IT Infrastructure | On-site primary (0–1 day/week) | 4–5 days/week | Documentation days only |
+| New Joiners (First 30 Days) | 0 days/week (Office onboarding) | 5 days/week | Written HR exception only |
+
+## 13. Travel, Relocation, and Commute Expectations
+Approved remote work is intended for working from the employee's registered residential address in the base office city. Relocating to a different city permanently without HR approval is not permitted under the standard Hybrid policy. Employees must be able to commute to their assigned office within 2 hours when recalled for urgent customer, security, or team collaboration needs.
+
+## 14. Frequently Asked Questions (Remote Work)
+- **Can I take both of my remote days back-to-back (e.g., Monday and Friday)?** Yes, subject to your reporting manager's approval and team coverage requirements.
+- **What if I am sick on a scheduled remote-work day?** If you are unwell and unable to work, apply for **Sick Leave** in the HR portal rather than treating it as a remote-work day.
+- **Do I need VPN if my home Wi-Fi has WPA3 encryption?** Yes. Even on encrypted home Wi-Fi, internal engineering tools, staging databases, and admin consoles require an active company VPN connection.
+- **Can I work from a coffee shop for 2 hours?** Short work sessions from public spaces are discouraged for confidential work; if unavoidable, you must use the company VPN, a privacy screen filter, and never leave your laptop unattended.
