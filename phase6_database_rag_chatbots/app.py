@@ -25,6 +25,15 @@ st.caption("Safe natural-language SQL · Documentation RAG with citations and 'I
 available = configured_generators()
 provider_labels = {key: f"{key} ({value.model})" for key, value in available.items()}
 
+
+def _request_sql_submit() -> None:
+    st.session_state["sql_submit_requested"] = True
+
+
+def _request_rag_submit() -> None:
+    st.session_state["rag_submit_requested"] = True
+
+
 tab_sql, tab_rag, tab_reference = st.tabs([
     "Database Chat", "Documentation Chat", "Schema & Safety Notes"
 ])
@@ -35,12 +44,18 @@ with tab_sql:
     sql_provider_options = [k for k in available if k != "extractive_baseline"] + ["rule-based"]
     sql_default_idx = sql_provider_options.index("ollama") if "ollama" in sql_provider_options else 0
     sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, index=sql_default_idx, key="sql_provider")
-    with st.form("sql_chat_form", clear_on_submit=False):
-        sql_question = st.text_input("Your database question", placeholder="Show all customers in Ahmedabad", key="sql_question")
-        sql_submitted = st.form_submit_button("Run database query", type="primary")
-    if sql_submitted and sql_question.strip():
+    sql_question = st.text_input(
+        "Your database question (press Enter to run)",
+        placeholder="Show all customers in Ahmedabad",
+        key="sql_question",
+        on_change=_request_sql_submit,
+    )
+    if st.session_state.pop("sql_submit_requested", False) and sql_question.strip():
         generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
-        result = ask_database(sql_question, DB_PATH, generator=generator)
+        with st.spinner("Running database query..."):
+            st.session_state["sql_last_result"] = ask_database(sql_question, DB_PATH, generator=generator)
+    result = st.session_state.get("sql_last_result")
+    if result:
         if result["ok"]:
             st.success(f"Query returned {result['row_count']} row(s). Source: {result['source']}")
             st.code(result["sql"], language="sql")
@@ -98,12 +113,18 @@ with tab_rag:
     rag_provider_name = st.selectbox("Answer generation", rag_provider_options,
                                      index=rag_default_idx,
                                      format_func=lambda key: provider_labels[key], key="rag_provider")
-    with st.form("rag_chat_form", clear_on_submit=False):
-        rag_question = st.text_input("Ask a policy or product question", placeholder="How many annual leave days do employees get?", key="rag_question")
-        rag_submitted = st.form_submit_button("Ask documentation", type="primary")
-    if rag_submitted and rag_question.strip():
+    rag_question = st.text_input(
+        "Ask a policy or product question (press Enter to submit)",
+        placeholder="How many annual leave days do employees get?",
+        key="rag_question",
+        on_change=_request_rag_submit,
+    )
+    if st.session_state.pop("rag_submit_requested", False) and rag_question.strip():
         bot = DocumentationChatbot(DOCS_DIR, generator=available[rag_provider_name], embedding_mode=embedding_mode)
-        response = bot.ask(rag_question)
+        with st.spinner("Searching documentation..."):
+            st.session_state["rag_last_response"] = bot.ask(rag_question)
+    response = st.session_state.get("rag_last_response")
+    if response:
         st.markdown("**Answer**")
         st.write(response["answer"])
         st.caption(f"Provider: {response['provider']} · Retrieval relevance: {response['relevance']}")
