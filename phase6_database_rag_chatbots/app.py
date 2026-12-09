@@ -34,6 +34,16 @@ def _request_rag_submit() -> None:
     st.session_state["rag_submit_requested"] = True
 
 
+@st.cache_resource(show_spinner="Indexing documentation...")
+def _get_cached_chatbot(
+    docs_dir_str: str,
+    embedding_mode: str,
+    doc_signature: tuple[tuple[str, int, int], ...],
+) -> DocumentationChatbot:
+    del doc_signature
+    return DocumentationChatbot(Path(docs_dir_str), embedding_mode=embedding_mode)
+
+
 tab_sql, tab_rag, tab_reference = st.tabs([
     "Database Chat", "Documentation Chat", "Schema & Safety Notes"
 ])
@@ -120,7 +130,12 @@ with tab_rag:
         on_change=_request_rag_submit,
     )
     if st.session_state.pop("rag_submit_requested", False) and rag_question.strip():
-        bot = DocumentationChatbot(DOCS_DIR, generator=available[rag_provider_name], embedding_mode=embedding_mode)
+        doc_signature = tuple(
+            (p.name, p.stat().st_mtime_ns, p.stat().st_size)
+            for p in doc_files
+        )
+        bot = _get_cached_chatbot(str(DOCS_DIR), embedding_mode, doc_signature)
+        bot.generator = available[rag_provider_name]
         with st.spinner("Searching documentation..."):
             st.session_state["rag_last_response"] = bot.ask(rag_question)
     response = st.session_state.get("rag_last_response")

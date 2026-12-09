@@ -80,6 +80,8 @@ class OpenAICompatibleGenerator:
             "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user}],
             "temperature": 0,
         }
+        if self.name == "ollama":
+            payload["reasoning_effort"] = "none"
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
