@@ -43,6 +43,15 @@ WRITE_INTENT_RE = re.compile(
 )
 
 
+def _is_table_list_request(question: str) -> bool:
+    """Detect user questions asking which tables or schema exist."""
+    q = question.strip().lower()
+    return bool(
+        re.search(r"\b(what|which|list|show|all)\b.*\btables\b", q)
+        or re.search(r"\b(show|view|what is the)\b.*\bschema\b", q)
+    )
+
+
 def _is_disallowed_write_request(question: str) -> bool:
     """Detect user requests asking to mutate/delete database records."""
     q = question.strip()
@@ -75,6 +84,23 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             "columns": [],
             "source": generator.name if generator else "safety-guard",
             "error": refusal_msg,
+        }
+
+    if _is_table_list_request(question):
+        schema_rows = [
+            ("customers", "id, name, email, city, segment, created_at"),
+            ("products", "id, name, category, unit_price, stock_qty"),
+            ("orders", "id, customer_id, order_date, status, total_amount"),
+            ("support_tickets", "id, customer_id, subject, status, priority, created_at"),
+        ]
+        return {
+            "ok": True,
+            "question": question,
+            "sql": "-- Returned allow-listed schema metadata (sqlite_master remains blocked)",
+            "columns": ["table_name", "columns"],
+            "rows": schema_rows,
+            "source": "schema-metadata",
+            "row_count": len(schema_rows),
         }
 
     sql = None

@@ -42,3 +42,12 @@ def test_write_operation_is_politely_refused(tmp_path):
         assert result.get("refused") is True
         assert result["sql"] == ""
         assert "not permitted" in result["error"].lower()
+
+
+def test_table_list_question_returns_allowed_schema(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    result = ask_database("what all tables are there ?", path)
+    assert result["ok"] is True
+    assert result["row_count"] == 4
+    table_names = [row[0] for row in result["rows"]]
+    assert set(table_names) == {"customers", "products", "orders", "support_tickets"}
