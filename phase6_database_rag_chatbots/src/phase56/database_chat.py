@@ -146,7 +146,18 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
                 ),
             }
         if raw_answer.upper().startswith("NOT_DB_QUERY") and has_domain_term:
-            raw_answer = ""
+            return {
+                "ok": False,
+                "question": question,
+                "sql": "",
+                "rows": [],
+                "columns": [],
+                "source": generator.name,
+                "error": (
+                    "Please ask one database question at a time (only one SELECT query can run per request). "
+                    "For example, ask about open support tickets and pending orders separately."
+                ),
+            }
         sql = _clean_model_sql(raw_answer)
         source = generator.name
     if not sql:
