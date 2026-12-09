@@ -51,3 +51,10 @@ def test_table_list_question_returns_allowed_schema(tmp_path):
     assert result["row_count"] == 4
     table_names = [row[0] for row in result["rows"]]
     assert set(table_names) == {"customers", "products", "orders", "support_tickets"}
+
+
+def test_fuzzy_typo_correction_finds_city_and_customer(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    res = ask_database("Show all customers from ahemdabad", path)
+    assert res["ok"] is True
+    assert res["row_count"] == 3

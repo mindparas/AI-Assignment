@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import difflib
 import re
 from pathlib import Path
 
@@ -41,6 +42,83 @@ WRITE_INTENT_RE = re.compile(
     r"|\bupdate\b(?!.*\b(status|created|last)\b.*\bshow|list|what|which\b)",
     flags=re.IGNORECASE,
 )
+
+
+COMMON_QUERY_WORDS = {
+    "show", "list", "give", "find", "get", "tell", "all", "the", "from", "with", "for",
+    "customer", "customers", "product", "products", "order", "orders", "ticket", "tickets",
+    "support", "status", "total", "revenue", "sales", "price", "stock", "city", "segment",
+    "open", "closed", "pending", "delivered", "cancelled", "shipped", "named", "name",
+    "there", "any", "is", "are", "me", "in", "of", "and", "or", "to", "a", "an",
+}
+
+
+def _load_known_entities(db_path: Path) -> list[str]:
+    """Fetch distinct searchable names, cities, categories, and segments from the DB."""
+    entities: list[str] = []
+    queries = [
+        "SELECT DISTINCT city FROM customers",
+        "SELECT DISTINCT segment FROM customers",
+        "SELECT DISTINCT name FROM customers",
+        "SELECT DISTINCT category FROM products",
+        "SELECT DISTINCT name FROM products",
+    ]
+    for q in queries:
+        try:
+            _, rows = run_readonly_query(db_path, q, timeout_seconds=1.0)
+            entities.extend(str(r[0]) for r in rows if r and r[0])
+        except Exception:
+            continue
+    # Also include individual words from multi-word customer/product names
+    tokens: set[str] = set(entities)
+    for ent in entities:
+        for part in ent.split():
+            if len(part) >= 4:
+                tokens.add(part)
+    return sorted(tokens, key=len, reverse=True)
+
+
+def _correct_entity_typos(question: str, db_path: Path) -> str:
+    """Fuzzy-match misspelled city, customer, or product names against real DB values."""
+    known = _load_known_entities(db_path)
+    if not known:
+        return question
+    known_lower = {k.lower(): k for k in known}
+    known_keys = list(known_lower.keys())
+
+    # First check 2-word spans (e.g., "sara kan" -> "Sara Khan", "wireles mous" -> "Wireless Mouse")
+    words = re.findall(r"[A-Za-z0-9'-]+|\s+|[^\w\s]+", question)
+    word_indices = [i for i, tok in enumerate(words) if re.match(r"^[A-Za-z][A-Za-z'-]{2,}$", tok)]
+
+    skip_indices: set[int] = set()
+    for pos in range(len(word_indices) - 1):
+        i1, i2 = word_indices[pos], word_indices[pos + 1]
+        if i1 in skip_indices:
+            continue
+        w1, w2 = words[i1].lower(), words[i2].lower()
+        if w1 in COMMON_QUERY_WORDS or w2 in COMMON_QUERY_WORDS:
+            continue
+        phrase = f"{w1} {w2}"
+        if phrase in known_lower:
+            continue
+        matches = difflib.get_close_matches(phrase, known_keys, n=1, cutoff=0.76)
+        if matches:
+            words[i1] = known_lower[matches[0]]
+            words[i2] = ""
+            skip_indices.update({i1, i2})
+
+    # Then check single words (e.g., "ahemdabad" -> "Ahmedabad", "keybord" -> "Keyboard")
+    for idx in word_indices:
+        if idx in skip_indices:
+            continue
+        tok_lower = words[idx].lower()
+        if tok_lower in COMMON_QUERY_WORDS or tok_lower in known_lower or len(tok_lower) < 4:
+            continue
+        matches = difflib.get_close_matches(tok_lower, known_keys, n=1, cutoff=0.74)
+        if matches:
+            words[idx] = known_lower[matches[0]]
+
+    return re.sub(r"\s{2,}", " ", "".join(words)).strip()
 
 
 def _is_table_list_request(question: str) -> bool:
@@ -103,6 +181,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             "row_count": len(schema_rows),
         }
 
+    normalized_question = _correct_entity_typos(question, db_path)
     sql = None
     source = "rule-based-template"
     if generator is not None and generator.name != "extractive_baseline":
@@ -114,7 +193,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             "ticket statuses: open, closed, in_progress; segments: Gold, Silver, Bronze). "
             "If the input is purely a greeting, compliment, or completely unrelated to customers, products, orders, or support_tickets, "
             "reply ONLY with: NOT_DB_QUERY\n"
-            "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + question
+            "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + normalized_question
         )
         sql_system_prompt = (
             "You are a text-to-SQL component. Generate exactly one SQLite SELECT statement and nothing else. "
@@ -163,7 +242,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
         sql = _clean_model_sql(raw_answer)
         source = generator.name
     if not sql:
-        sql = rule_based_sql(question)
+        sql = rule_based_sql(normalized_question)
     if not sql:
         return {"ok": False, "question": question, "sql": "", "rows": [], "columns": [],
                 "source": source,
