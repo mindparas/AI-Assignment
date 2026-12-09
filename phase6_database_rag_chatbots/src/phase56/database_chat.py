@@ -109,7 +109,9 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
         prompt = (
             "Convert this natural-language question into exactly one SQLite SELECT statement. "
             "Always select the actual table columns (use SELECT * or named columns; NEVER use SELECT 1 or SELECT EXISTS). "
-            "Use case-insensitive matching (LIKE or LOWER) for names and text values. "
+            "Use case-insensitive matching (LIKE or LOWER) for names and text values, and fix obvious spelling typos in city/status names "
+            "(known cities: Ahmedabad, Surat, Mumbai, Pune, Delhi; order statuses: delivered, pending, cancelled, shipped; "
+            "ticket statuses: open, closed, in_progress; segments: Gold, Silver, Bronze). "
             "If the input is purely a greeting, compliment, or completely unrelated to customers, products, orders, or support_tickets, "
             "reply ONLY with: NOT_DB_QUERY\n"
             "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + question
