@@ -34,6 +34,9 @@ def test_document_chat_handles_plurals_typos_synonyms_and_parameters():
         ("wifi reimbursement", "expense_policy.md"),
         ("receipt deadline", "expense_policy.md"),
         ("refund policy", "customer_support_guide.md"),
+        ("customer support", "customer_support_guide.md"),
+        ("expense policy", "expense_policy.md"),
+        ("reimbursing for employee for expenses", "expense_policy.md"),
     ]:
         res = bot.ask(q)
         assert not res["answer"].startswith("I don't know"), f"Unexpected unknown for {q!r}"
