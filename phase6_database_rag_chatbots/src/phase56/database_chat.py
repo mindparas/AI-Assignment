@@ -84,6 +84,8 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
             "Convert this natural-language question into exactly one SQLite SELECT statement. "
             "Always select the actual table columns (use SELECT * or named columns; NEVER use SELECT 1 or SELECT EXISTS). "
             "Use case-insensitive matching (LIKE or LOWER) for names and text values. "
+            "If the input is purely a greeting, compliment, or completely unrelated to customers, products, orders, or support_tickets, "
+            "reply ONLY with: NOT_DB_QUERY\n"
             "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + question
         )
         sql_system_prompt = (
@@ -98,7 +100,21 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
         if generated.failed:
             return {"ok": False, "question": question, "error": generated.error,
                     "sql": "", "rows": [], "columns": [], "source": generator.name}
-        sql = _clean_model_sql(generated.answer)
+        raw_answer = generated.answer.strip()
+        if raw_answer.upper().startswith("NOT_DB_QUERY"):
+            return {
+                "ok": False,
+                "question": question,
+                "sql": "",
+                "rows": [],
+                "columns": [],
+                "source": generator.name,
+                "error": (
+                    "This looks like a general message rather than a database question. "
+                    "Please ask about customers, products, orders, or support tickets."
+                ),
+            }
+        sql = _clean_model_sql(raw_answer)
         source = generator.name
     if not sql:
         sql = rule_based_sql(question)
