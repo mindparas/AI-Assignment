@@ -136,7 +136,7 @@ class OllamaEmbeddingRetriever:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         raw_vecs = data.get("embeddings") or []
         normed: list[list[float]] = []
