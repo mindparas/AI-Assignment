@@ -64,7 +64,9 @@ class OpenAICompatibleGenerator:
     def generate(self, question: str, context: str, reference_answer: str = "") -> GenerationResult:
         system = (
             "Answer the user using only the supplied context. Do not invent facts. "
-            "If the context does not contain the answer, say: I don't know based on the provided context. "
+            "If the user asks to count, list, or summarize items (such as leave allowances or limits), "
+            "extract the exact numbers from the context, list each item clearly, and compute the sum where applicable. "
+            "Only if the context truly does not mention the topic at all, say: I don't know based on the provided context. "
             "Be concise and include source filenames in square brackets when shown in the context."
         )
         return self.generate_with_system(question, context, system)
