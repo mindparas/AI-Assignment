@@ -28,3 +28,17 @@ def test_unknown_question_does_not_guess_sql(tmp_path):
     result = ask_database("What is the weather today?", path)
     assert result["ok"] is False
     assert result["sql"] == ""
+
+
+def test_write_operation_is_politely_refused(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    for q in [
+        "In customer table u have to delete Diya Patel",
+        "Update Diya Patel city to Mumbai",
+        "Drop table customers",
+    ]:
+        result = ask_database(q, path)
+        assert result["ok"] is False
+        assert result.get("refused") is True
+        assert result["sql"] == ""
+        assert "not permitted" in result["error"].lower()
