@@ -70,7 +70,7 @@ class OpenAICompatibleGenerator:
             "Treat closely related terms as equivalent when supported by the context (e.g., WiFi = broadband internet, stipend = allowance or reimbursement). "
             "Never say 'I don't know' when the context contains relevant facts about the topic; share the exact facts present in the context. "
             "Only if the context truly has no information related to the question at all, say: I don't know based on the provided context. "
-            "Be concise and include source filenames in square brackets when shown in the context."
+            "Keep your answer brief and direct (2-5 short bullet points or 2-3 sentences max) and include source filenames in square brackets when shown in the context."
         )
         return self.generate_with_system(question, context, system)
 
@@ -83,6 +83,7 @@ class OpenAICompatibleGenerator:
         }
         if self.name == "ollama":
             payload["reasoning_effort"] = "none"
+            payload["max_tokens"] = 250
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"

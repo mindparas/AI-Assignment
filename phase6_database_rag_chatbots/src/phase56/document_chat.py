@@ -21,7 +21,7 @@ QUERY_SYNONYMS: dict[str, str] = {
 
 class DocumentationChatbot:
     def __init__(self, docs_dir: Path, generator: TextGenerator | None = None,
-                 top_k: int = 5, min_relevance: float = 0.035, embedding_mode: str = "tfidf"):
+                 top_k: int = 3, min_relevance: float = 0.035, embedding_mode: str = "tfidf"):
         self.docs_dir = docs_dir
         self.generator = generator or ExtractiveBaseline()
         self.top_k = top_k
