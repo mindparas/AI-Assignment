@@ -52,15 +52,30 @@ with tab_sql:
 
 with tab_rag:
     st.subheader("Ask the documentation chatbot")
-    st.write("The chatbot chunks Markdown/text documents, retrieves relevant passages using TF-IDF, and includes source-file citations.")
+    st.write("The chatbot chunks Markdown/text documents, retrieves relevant passages using Ollama (`qwen3-embedding:0.6b`) or TF-IDF, and includes source-file citations.")
     uploads = st.file_uploader("Add documentation files (.md, .txt, or .pdf)", type=["md", "txt", "pdf"], accept_multiple_files=True)
     if uploads:
         for upload in uploads:
             try:
                 saved = ingest_uploaded_file(upload.name, upload.getvalue(), DOCS_DIR)
-                st.success(f"Added {saved.name}")
+                st.success(f"Added {saved.name} to data/docs/ — it will be chunked & indexed on your next question.")
             except Exception as exc:
                 st.error(f"Could not add {upload.name}: {exc}")
+
+    doc_files = sorted(
+        [p for p in DOCS_DIR.rglob("*") if p.is_file() and p.suffix.lower() in {".md", ".txt"}]
+    )
+    with st.expander(f"Indexed documents already in knowledge base ({len(doc_files)} files)", expanded=True):
+        doc_rows = []
+        for p in doc_files:
+            text = p.read_text(encoding="utf-8", errors="replace").strip()
+            first_line = next((ln.lstrip("# ").strip() for ln in text.splitlines() if ln.strip()), p.name)
+            doc_rows.append({"File": p.name, "Topic / Heading": first_line, "Size (chars)": len(text)})
+        st.dataframe(doc_rows, use_container_width=True, hide_index=True)
+        st.caption(
+            "What happens when you upload a new file? `.md`/`.txt` files are saved (and `.pdf` text is extracted to `.txt`) "
+            "into `data/docs/`. On your next question, all files in `data/docs/` are automatically chunked and embedded so new answers cite the uploaded file."
+        )
     rag_provider_options = list(available.keys())
     embedding_mode = st.selectbox("Retrieval embeddings", ["ollama", "tfidf", "sentence-transformers"],
                                   help="Ollama uses qwen3-embedding:0.6b (with TF-IDF fallback). TF-IDF works offline.")
