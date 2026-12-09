@@ -58,3 +58,10 @@ def test_fuzzy_typo_correction_finds_city_and_customer(tmp_path):
     res = ask_database("Show all customers from ahemdabad", path)
     assert res["ok"] is True
     assert res["row_count"] == 3
+
+
+def test_fuzzy_schema_typo_count_customers(tmp_path):
+    path = initialize_database(tmp_path / "business.db")
+    res = ask_database("count all custoemr", path)
+    assert res["ok"] is True
+    assert res["rows"] == [(8,)]

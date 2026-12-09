@@ -16,20 +16,30 @@ def rule_based_sql(question: str) -> str | None:
     if "customer" in q and city_match and any(city in q for city in ["ahmedabad", "surat", "mumbai", "pune", "delhi"]):
         city = city_match.group(1).strip().title().replace("'", "''")
         return f"SELECT id, name, city, segment FROM customers WHERE city = '{city}' ORDER BY name"
+    if "customer" in q and ("count" in q or "how many" in q):
+        return "SELECT COUNT(*) AS total_customers FROM customers"
     if "customer" in q and ("all" in q or "list" in q or "show" in q):
         return "SELECT id, name, city, segment FROM customers ORDER BY id"
     if any(term in q for term in ("total sales", "total revenue", "revenue", "sales total")):
         return "SELECT ROUND(SUM(total_amount), 2) AS total_revenue FROM orders WHERE status != 'cancelled'"
     if "pending" in q and "order" in q:
         return "SELECT id, customer_id, order_date, status, total_amount FROM orders WHERE status = 'pending' ORDER BY order_date"
+    if "order" in q and ("count" in q or "how many" in q):
+        return "SELECT COUNT(*) AS total_orders FROM orders"
     if "order" in q and ("all" in q or "list" in q or "show" in q):
         return "SELECT id, customer_id, order_date, status, total_amount FROM orders ORDER BY id"
+    if "product" in q and ("count" in q or "how many" in q):
+        return "SELECT COUNT(*) AS total_products FROM products"
     if "product" in q and ("all" in q or "list" in q or "show" in q):
         return "SELECT id, name, category, unit_price, stock_qty FROM products ORDER BY name"
     if "out of stock" in q or ("stock" in q and "zero" in q):
         return "SELECT id, name, stock_qty FROM products WHERE stock_qty = 0"
+    if "ticket" in q and ("open" in q or "unresolved" in q) and ("count" in q or "how many" in q):
+        return "SELECT COUNT(*) AS open_tickets FROM support_tickets WHERE status = 'open'"
     if "ticket" in q and ("open" in q or "unresolved" in q):
         return "SELECT id, customer_id, subject, status, priority FROM support_tickets WHERE status = 'open' ORDER BY priority"
+    if "ticket" in q and ("count" in q or "how many" in q):
+        return "SELECT COUNT(*) AS total_tickets FROM support_tickets"
     if "ticket" in q and ("all" in q or "list" in q or "show" in q):
         return "SELECT id, customer_id, subject, status, priority FROM support_tickets ORDER BY id"
     if "average order" in q or "average value" in q:
@@ -45,12 +55,20 @@ WRITE_INTENT_RE = re.compile(
 
 
 COMMON_QUERY_WORDS = {
-    "show", "list", "give", "find", "get", "tell", "all", "the", "from", "with", "for",
+    "show", "list", "give", "find", "get", "tell", "count", "all", "the", "from", "with", "for",
     "customer", "customers", "product", "products", "order", "orders", "ticket", "tickets",
     "support", "status", "total", "revenue", "sales", "price", "stock", "city", "segment",
     "open", "closed", "pending", "delivered", "cancelled", "shipped", "named", "name",
     "there", "any", "is", "are", "me", "in", "of", "and", "or", "to", "a", "an",
+    "average", "category", "email", "priority", "how", "many",
 }
+
+SCHEMA_QUERY_TERMS = sorted({
+    "customer", "customers", "product", "products", "order", "orders", "ticket", "tickets",
+    "support", "count", "total", "average", "revenue", "sales", "price", "stock",
+    "category", "segment", "email", "status", "priority", "pending", "delivered",
+    "cancelled", "shipped", "open", "closed",
+})
 
 
 def _load_known_entities(db_path: Path) -> list[str]:
@@ -107,12 +125,16 @@ def _correct_entity_typos(question: str, db_path: Path) -> str:
             words[i2] = ""
             skip_indices.update({i1, i2})
 
-    # Then check single words (e.g., "ahemdabad" -> "Ahmedabad", "keybord" -> "Keyboard")
+    # Then check single words (schema/query keywords first, then DB entities)
     for idx in word_indices:
         if idx in skip_indices:
             continue
         tok_lower = words[idx].lower()
         if tok_lower in COMMON_QUERY_WORDS or tok_lower in known_lower or len(tok_lower) < 4:
+            continue
+        schema_matches = difflib.get_close_matches(tok_lower, SCHEMA_QUERY_TERMS, n=1, cutoff=0.75)
+        if schema_matches:
+            words[idx] = schema_matches[0]
             continue
         matches = difflib.get_close_matches(tok_lower, known_keys, n=1, cutoff=0.74)
         if matches:
