@@ -72,6 +72,15 @@ with tab_rag:
             first_line = next((ln.lstrip("# ").strip() for ln in text.splitlines() if ln.strip()), p.name)
             doc_rows.append({"File": p.name, "Topic / Heading": first_line, "Size (chars)": len(text)})
         st.dataframe(doc_rows, use_container_width=True, hide_index=True)
+        if doc_files:
+            selected_doc_name = st.selectbox(
+                "View document content",
+                options=[p.name for p in doc_files],
+                key="preview_doc_select",
+            )
+            selected_path = next(p for p in doc_files if p.name == selected_doc_name)
+            with st.container(border=True):
+                st.markdown(selected_path.read_text(encoding="utf-8", errors="replace"))
         st.caption(
             "What happens when you upload a new file? `.md`/`.txt` files are saved (and `.pdf` text is extracted to `.txt`) "
             "into `data/docs/`. On your next question, all files in `data/docs/` are automatically chunked and embedded so new answers cite the uploaded file."
