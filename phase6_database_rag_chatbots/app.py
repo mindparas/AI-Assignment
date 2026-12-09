@@ -27,11 +27,17 @@ provider_labels = {key: f"{key} ({value.model})" for key, value in available.ite
 
 
 def _request_sql_submit() -> None:
-    st.session_state["sql_submit_requested"] = True
+    q = st.session_state.get("sql_question", "").strip()
+    if q:
+        st.session_state["sql_busy"] = True
+        st.session_state["sql_pending_question"] = q
 
 
 def _request_rag_submit() -> None:
-    st.session_state["rag_submit_requested"] = True
+    q = st.session_state.get("rag_question", "").strip()
+    if q:
+        st.session_state["rag_busy"] = True
+        st.session_state["rag_pending_question"] = q
 
 
 @st.cache_resource(show_spinner="Indexing documentation...")
@@ -54,16 +60,22 @@ with tab_sql:
     sql_provider_options = [k for k in available if k != "extractive_baseline"] + ["rule-based"]
     sql_default_idx = sql_provider_options.index("ollama") if "ollama" in sql_provider_options else 0
     sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, index=sql_default_idx, key="sql_provider")
-    sql_question = st.text_input(
+    st.text_input(
         "Your database question (press Enter to run)",
         placeholder="Show all customers in Ahmedabad",
         key="sql_question",
+        disabled=st.session_state.get("sql_busy", False),
         on_change=_request_sql_submit,
     )
-    if st.session_state.pop("sql_submit_requested", False) and sql_question.strip():
-        generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
-        with st.spinner("Running database query..."):
-            st.session_state["sql_last_result"] = ask_database(sql_question, DB_PATH, generator=generator)
+    pending_sql_q = st.session_state.pop("sql_pending_question", "")
+    if pending_sql_q:
+        try:
+            generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
+            with st.spinner("Running database query..."):
+                st.session_state["sql_last_result"] = ask_database(pending_sql_q, DB_PATH, generator=generator)
+        finally:
+            st.session_state["sql_busy"] = False
+        st.rerun()
     result = st.session_state.get("sql_last_result")
     if result:
         if result["ok"]:
@@ -123,21 +135,27 @@ with tab_rag:
     rag_provider_name = st.selectbox("Answer generation", rag_provider_options,
                                      index=rag_default_idx,
                                      format_func=lambda key: provider_labels[key], key="rag_provider")
-    rag_question = st.text_input(
+    st.text_input(
         "Ask a policy or product question (press Enter to submit)",
         placeholder="How many annual leave days do employees get?",
         key="rag_question",
+        disabled=st.session_state.get("rag_busy", False),
         on_change=_request_rag_submit,
     )
-    if st.session_state.pop("rag_submit_requested", False) and rag_question.strip():
-        doc_signature = tuple(
-            (p.name, p.stat().st_mtime_ns, p.stat().st_size)
-            for p in doc_files
-        )
-        bot = _get_cached_chatbot(str(DOCS_DIR), embedding_mode, doc_signature)
-        bot.generator = available[rag_provider_name]
-        with st.spinner("Searching documentation..."):
-            st.session_state["rag_last_response"] = bot.ask(rag_question)
+    pending_rag_q = st.session_state.pop("rag_pending_question", "")
+    if pending_rag_q:
+        try:
+            doc_signature = tuple(
+                (p.name, p.stat().st_mtime_ns, p.stat().st_size)
+                for p in doc_files
+            )
+            bot = _get_cached_chatbot(str(DOCS_DIR), embedding_mode, doc_signature)
+            bot.generator = available[rag_provider_name]
+            with st.spinner("Searching documentation..."):
+                st.session_state["rag_last_response"] = bot.ask(pending_rag_q)
+        finally:
+            st.session_state["rag_busy"] = False
+        st.rerun()
     response = st.session_state.get("rag_last_response")
     if response:
         st.markdown("**Answer**")
