@@ -81,16 +81,14 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
     source = "rule-based-template"
     if generator is not None and generator.name != "extractive_baseline":
         prompt = (
-            "If the user is asking to delete, update, insert, drop, alter, or modify any data, "
-            "reply ONLY with: REFUSE: This operation is not permitted.\n"
-            "Otherwise, convert this natural-language question into exactly one SQLite SELECT statement. "
-            "Return SQL only, no markdown and no explanation.\n\nQUESTION: " + question
+            "Convert this natural-language question into exactly one SQLite SELECT statement. "
+            "Use case-insensitive matching (LIKE or LOWER) for names and text values. "
+            "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + question
         )
         sql_system_prompt = (
-            "You are a read-only text-to-SQL assistant. "
-            "If the user asks to modify, insert, update, or delete data, reply ONLY with 'REFUSE: <reason>' "
-            "and do NOT generate a SELECT query. "
-            "For read-only lookup questions, generate exactly one SQLite SELECT statement using only the allow-listed schema."
+            "You are a text-to-SQL component. Generate exactly one SQLite SELECT statement and nothing else. "
+            "Never produce INSERT, UPDATE, DELETE, DDL, PRAGMA, comments, or multiple statements. "
+            "Use only the allow-listed schema provided in the context."
         )
         if hasattr(generator, "generate_with_system"):
             generated = generator.generate_with_system(prompt, table_schema_text(), sql_system_prompt)
@@ -99,20 +97,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
         if generated.failed:
             return {"ok": False, "question": question, "error": generated.error,
                     "sql": "", "rows": [], "columns": [], "source": generator.name}
-        raw_answer = generated.answer.strip()
-        if raw_answer.upper().startswith("REFUSE"):
-            clean_reason = raw_answer.split(":", 1)[1].strip() if ":" in raw_answer else refusal_msg
-            return {
-                "ok": False,
-                "refused": True,
-                "question": question,
-                "sql": "",
-                "rows": [],
-                "columns": [],
-                "source": generator.name,
-                "error": clean_reason or refusal_msg,
-            }
-        sql = _clean_model_sql(raw_answer)
+        sql = _clean_model_sql(generated.answer)
         source = generator.name
     if not sql:
         sql = rule_based_sql(question)
