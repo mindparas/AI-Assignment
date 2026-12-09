@@ -82,7 +82,7 @@ def ask_database(question: str, db_path: Path, generator: TextGenerator | None =
     if generator is not None and generator.name != "extractive_baseline":
         prompt = (
             "Convert this natural-language question into exactly one SQLite SELECT statement. "
-            "Always select the actual matching columns (never use SELECT EXISTS). "
+            "Always select the actual table columns (use SELECT * or named columns; NEVER use SELECT 1 or SELECT EXISTS). "
             "Use case-insensitive matching (LIKE or LOWER) for names and text values. "
             "Return SQL only, no markdown and no explanation. Never write or modify data.\n\nQUESTION: " + question
         )
