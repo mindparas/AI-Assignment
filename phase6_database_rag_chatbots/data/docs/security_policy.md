@@ -1,25 +1,46 @@
 # Information Security Policy
 
-## Passwords and multi-factor authentication
-Company accounts must use unique passwords and multi-factor authentication (MFA). Passwords must not be shared, reused across personal accounts, or stored in plain-text documents. Suspected credential exposure must be reported immediately to IT Security.
+**Document ID:** SEC-POL-002 | **Effective Date:** January 1, 2026 | **Owner:** Chief Information Security Officer (CISO) & IT Security
 
-## Device security
-Company laptops must use full-disk encryption, automatic screen lock after 5 minutes of inactivity, and current security updates. Employees must not disable endpoint protection or install unapproved software.
+## 1. Purpose and Scope
+This policy protects company, customer, and partner data against unauthorized access, accidental disclosure, ransomware, and credential compromise. It applies to all employees, contractors, interns, and third-party vendors accessing company networks, cloud environments, source repositories, or endpoints.
 
-## Public Wi-Fi
-Employees should avoid accessing confidential systems on public Wi-Fi. When public Wi-Fi is unavoidable, connect through the company VPN and avoid sensitive work on shared devices.
+## 2. Passwords and Multi-Factor Authentication (MFA)
+Company accounts must use unique passwords (minimum 14 characters) stored in the approved enterprise password manager and **multi-factor authentication (MFA)** using hardware security keys or authenticator apps (SMS OTP is discouraged). Passwords must not be shared, reused across personal accounts, written on sticky notes, or stored in plain-text documents or `.env` files committed to Git. Suspected credential exposure must be reported immediately to IT Security.
 
-## Data classification
-Public data may be shared externally. Internal data is for approved business use. Confidential and Restricted data may only be shared with authorized recipients using approved company tools. Personal email and public file-sharing links must not be used for company confidential data.
+## 3. Device and Endpoint Security
+Company laptops and workstations must enforce:
+- **Full-disk encryption** (FileVault on macOS, BitLocker on Windows, LUKS on Linux).
+- **Automatic screen lock** after **5 minutes** of inactivity.
+- **Current OS and browser security updates** applied within 72 hours of critical patch release.
+- **Managed Endpoint Detection & Response (EDR)** active at all times.
+Employees must not disable endpoint protection, bypass MDM profiles, or install unapproved software, browser extensions, or pirated utilities.
 
-## Security incidents
-Report a lost device, suspected phishing message, accidental disclosure, or unusual account activity to the IT help desk and IT Security immediately. Do not delete potential evidence or investigate the incident independently.
+## 4. Public Wi-Fi and Network Access
+Employees should avoid accessing confidential systems on public Wi-Fi (airports, hotels, cafes). When public Wi-Fi is unavoidable, connect through the **company VPN** before opening any internal app, disable automatic Wi-Fi joining, and avoid sensitive administrative work on shared or untrusted devices.
 
-## Phishing
-Do not open unexpected attachments or enter credentials after following an email link. Report suspicious messages using the Report Phishing function. IT Security will assess the message and advise users.
+## 5. Data Classification and Handling Matrix
 
-## Access control
-Access is granted according to job responsibility and least privilege. Managers must request removal of access when an employee changes role or leaves the company. Shared accounts are prohibited unless formally approved by IT Security.
+| Classification | Examples | Storage & Sharing Rules | External Sharing |
+|---|---|---|---|
+| **Public** | Marketing brochures, public docs, blog posts | Standard cloud drives | Allowed openly |
+| **Internal** | Org charts, sprint notes, internal SOPs | Company workspace only | Requires business need |
+| **Confidential** | Source code, customer lists, financial forecasts | Encrypted company drives & private repos | NDA + approved secure transfer only |
+| **Restricted** | PII, payment tokens, production DB credentials, API keys | Vault / KMS / encrypted secrets manager only | Prohibited without CISO sign-off |
 
-## Data retention
-Business records must be retained according to the approved records schedule. Employees must not independently delete legal, finance, or customer records subject to a retention hold.
+Personal email (`@gmail.com`) and public file-sharing links (`Anyone with the link`) must not be used for company Confidential or Restricted data.
+
+## 6. AI Tools and Code Security
+Employees must never paste Restricted data, customer PII, production database dumps, or private API keys into unapproved public AI chatbots. Only enterprise-approved AI coding assistants or self-hosted internal Ollama endpoints (`192.168.1.195:11434` / VPC models) may process internal codebases.
+
+## 7. Security Incidents and Reporting
+Report a lost/stolen device, suspected phishing message, accidental data disclosure, malware alert, or unusual account activity to the IT help desk and IT Security (`security@example.com`) **immediately** (within 1 hour of discovery). Do not delete potential log evidence, power off a compromised server without guidance, or attempt to investigate the incident independently.
+
+## 8. Phishing and Social Engineering
+Do not open unexpected attachments (`.zip`, `.iso`, `.xlsm`, `.exe`) or enter credentials after following an email or SMS link. Verify urgent wire-transfer or gift-card requests via a secondary voice channel. Report suspicious messages using the **Report Phishing** button in your mail client. IT Security will assess the message and advise users.
+
+## 9. Access Control and Offboarding
+Access is granted according to job responsibility and **least privilege**. Production database access requires a ticket with time-bound approval. Managers must submit an access-removal request in the IT portal at least 24 hours before an employee changes role or leaves the company. Shared accounts are prohibited unless formally approved by IT Security with rotating vault credentials.
+
+## 10. Data Retention and Legal Holds
+Business records must be retained according to the approved corporate records schedule (minimum 7 years for financial and tax ledgers). Employees must not independently delete legal, finance, audit logs, or customer records subject to an active legal retention hold.
