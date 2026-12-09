@@ -60,16 +60,26 @@ with tab_sql:
     sql_provider_options = [k for k in available if k != "extractive_baseline"] + ["rule-based"]
     sql_default_idx = sql_provider_options.index("ollama") if "ollama" in sql_provider_options else 0
     sql_provider_name = st.selectbox("SQL generation method", sql_provider_options, index=sql_default_idx, key="sql_provider")
-    st.text_input(
-        "Your database question (press Enter to run)",
-        placeholder="Show all customers in Ahmedabad",
-        key="sql_question",
-        disabled=st.session_state.get("sql_busy", False),
-        on_change=_request_sql_submit,
-    )
+    if st.session_state.get("sql_busy", False):
+        st.text_input(
+            "Your database question (press Enter to run)",
+            value=st.session_state.get("sql_pending_question", ""),
+            key="sql_question_locked",
+            disabled=True,
+        )
+    else:
+        if "sql_question" not in st.session_state and "sql_last_question" in st.session_state:
+            st.session_state["sql_question"] = st.session_state["sql_last_question"]
+        st.text_input(
+            "Your database question (press Enter to run)",
+            placeholder="Show all customers in Ahmedabad",
+            key="sql_question",
+            on_change=_request_sql_submit,
+        )
     pending_sql_q = st.session_state.pop("sql_pending_question", "")
     if pending_sql_q:
         try:
+            st.session_state["sql_last_question"] = pending_sql_q
             generator = available.get(sql_provider_name) if sql_provider_name != "rule-based" else None
             with st.spinner("Running database query..."):
                 st.session_state["sql_last_result"] = ask_database(pending_sql_q, DB_PATH, generator=generator)
@@ -135,16 +145,26 @@ with tab_rag:
     rag_provider_name = st.selectbox("Answer generation", rag_provider_options,
                                      index=rag_default_idx,
                                      format_func=lambda key: provider_labels[key], key="rag_provider")
-    st.text_input(
-        "Ask a policy or product question (press Enter to submit)",
-        placeholder="How many annual leave days do employees get?",
-        key="rag_question",
-        disabled=st.session_state.get("rag_busy", False),
-        on_change=_request_rag_submit,
-    )
+    if st.session_state.get("rag_busy", False):
+        st.text_input(
+            "Ask a policy or product question (press Enter to submit)",
+            value=st.session_state.get("rag_pending_question", ""),
+            key="rag_question_locked",
+            disabled=True,
+        )
+    else:
+        if "rag_question" not in st.session_state and "rag_last_question" in st.session_state:
+            st.session_state["rag_question"] = st.session_state["rag_last_question"]
+        st.text_input(
+            "Ask a policy or product question (press Enter to submit)",
+            placeholder="How many annual leave days do employees get?",
+            key="rag_question",
+            on_change=_request_rag_submit,
+        )
     pending_rag_q = st.session_state.pop("rag_pending_question", "")
     if pending_rag_q:
         try:
+            st.session_state["rag_last_question"] = pending_rag_q
             doc_signature = tuple(
                 (p.name, p.stat().st_mtime_ns, p.stat().st_size)
                 for p in doc_files
